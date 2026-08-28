@@ -4,6 +4,8 @@ import { ArrowRight, Bike, Car, CircleUserRound, FileText, Gauge, HeartPulse, Re
 import { HeroSearch } from "@/components/home/hero-search";
 import { NoticeCarousel } from "@/components/home/notice-carousel";
 import { HeroCarousel } from "@/components/home/hero-carousel";
+import { AuthorityPanel } from "@/components/home/authority-panel";
+import { NetworkStats } from "@/components/home/network-stats";
 import { LanguageBanner } from "@/components/locale/language-banner";
 import { ModeTag } from "@/components/ui/mode-tag";
 import { services } from "@/lib/services";
@@ -31,6 +33,8 @@ export default function HomePage(){return <>
   </div></section>
   <section className="page-wrap section-space"><div className="mb-6"><span className="eyebrow text-blue-70">Delivery Mode</span><h2 className="mt-2 text-balance text-2xl font-bold">Know What “Online” Actually Means</h2></div><div className="grid gap-4 md:grid-cols-3"><ModeCard mode="contactless" title="Contactless" copy="The full service completes online through electronic identity checks. No officer visit is needed." example="Example: learner’s licence in supported states." /><ModeCard mode="faceless" title="Faceless" copy="You apply online and an officer reviews the record without meeting you." example="Example: vehicle ownership transfer." /><ModeCard mode="visit" title="Needs a Visit" copy="A physical test, inspection, or emission reading is required, so the visit cannot be removed." example="Example: PUC emission check." /></div></section>
   <section className="border-y border-line bg-surface"><div className="page-wrap section-space"><div className="mb-6 flex flex-wrap items-end justify-between gap-4"><div><span className="eyebrow text-blue-70">Popular Services</span><h2 className="mt-2 text-2xl font-bold">Start with a Clear Cost and Timeline</h2></div><Link href="/services" className="font-semibold">View All Services</Link></div><div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{services.slice(0,6).map((service)=><Link key={service.title} href={service.href} className="flex min-h-[230px] flex-col rounded border border-line bg-surface p-5 text-ink no-underline shadow-1 transition-[transform,box-shadow] duration-150 hover:-translate-y-[3px] hover:shadow-2 motion-reduce:transform-none"><div className="flex items-start justify-between gap-3"><service.icon className="size-6 text-blue-70" strokeWidth={1.75} aria-hidden="true" /><ModeTag mode={service.mode} /></div><h3 className="mt-4 text-lg font-semibold">{service.title}</h3><p className="mt-2 text-sm text-ink-2">{service.description}</p><div className="mono mt-auto flex gap-5 border-t border-line-2 pt-4 text-xs text-ink-3"><span><b className="text-ink">{service.fee}</b> fee</span><span><b className="text-ink">{service.duration}</b></span></div></Link>)}</div></div></section>
+  <NetworkStats />
+  <AuthorityPanel />
   <section id="language" className="page-wrap section-space"><LanguageBanner /></section>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"GovernmentService","name":"Parivahan Sewa Revamp","serviceType":"Citizen road transport service prototype","areaServed":"India","isRelatedTo":"Independent hackathon prototype"})}} />
   </>}
