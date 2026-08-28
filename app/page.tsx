@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Bike, Car, CircleUserRound, FileText, Gauge, HeartPulse, ReceiptText, ShieldCheck, Sparkles } from "lucide-react";
 import { HeroSearch } from "@/components/home/hero-search";
 import { NoticeCarousel } from "@/components/home/notice-carousel";
-import { StreetScene } from "@/components/illustrations/street-scene";
+import { HeroCarousel } from "@/components/home/hero-carousel";
 import { LanguageBanner } from "@/components/locale/language-banner";
 import { ModeTag } from "@/components/ui/mode-tag";
 import { services } from "@/lib/services";
@@ -22,7 +22,7 @@ const smallTiles=[
 ];
 
 export default function HomePage(){return <>
-  <section className="relative overflow-hidden bg-gradient-to-br from-blue-90 via-blue-80 to-blue-60 pb-24 pt-12 text-white sm:pt-16"><div className="page-wrap grid items-center gap-8 lg:grid-cols-[1.15fr_.85fr]"><div className="relative z-10"><span className="eyebrow text-blue-10">One Place for Road Transport Services</span><h1 className="mt-3 max-w-[18ch] text-balance text-[clamp(2rem,5vw,3.25rem)] font-bold">What Do You Need to Do Today?</h1><p className="mt-4 max-w-2xl text-pretty text-base text-blue-10 sm:text-lg">Start with your situation. We will infer the department and state wherever your document already tells us.</p><div className="mt-7"><HeroSearch /></div></div><StreetScene className="hidden w-full lg:block" /></div></section>
+  <section className="relative overflow-hidden bg-gradient-to-br from-blue-90 via-blue-80 to-blue-60 pb-24 pt-12 text-white sm:pt-16"><div className="page-wrap grid items-center gap-8 lg:grid-cols-[1fr_minmax(24rem,.82fr)]"><div className="relative z-10"><span className="eyebrow text-blue-10">One Place for Road Transport Services</span><h1 className="mt-3 max-w-[18ch] text-balance text-[clamp(2rem,5vw,3.25rem)] font-bold">What Do You Need to Do Today?</h1><p className="mt-4 max-w-2xl text-pretty text-base text-blue-10 sm:text-lg">Start with your situation. We will infer the department and state wherever your document already tells us.</p><div className="mt-7"><HeroSearch /></div></div><HeroCarousel /></div></section>
   <section className="page-wrap relative z-10 -mt-14"><div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
     <ServiceMegaTile title="Licence Services" copy="Apply, renew, or fix a licence without choosing Sarathi first." href="/licence" icon={CircleUserRound} items={licenceItems} className="lg:col-span-2 lg:row-span-2" />
     <ServiceMegaTile title="Vehicle Services" copy="Check, transfer, or update a vehicle without choosing Vahan first." href="/vehicle" icon={Car} items={vehicleItems} className="lg:col-span-2 lg:row-span-2" vehicle />
