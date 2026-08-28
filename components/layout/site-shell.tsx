@@ -1,0 +1,44 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronDown, CircleUserRound, FileText, HeartPulse, Home, Menu, Sparkles, X } from "lucide-react";
+import { useState } from "react";
+import { AccessibilityControls } from "./accessibility-controls";
+import { AccountMenu } from "./account-menu";
+import { RegionTrigger } from "@/components/locale/region-trigger";
+import { AssistDialog } from "@/components/assist/assist-dialog";
+import { AssistTrigger } from "@/components/assist/assist-trigger";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils/cn";
+
+const licenceLinks = [["Learner’s Licence", "/licence/learner"], ["Driving Licence", "/licence/driving"], ["Renew a Licence", "/licence"], ["Track an Application", "/account/applications"]];
+const vehicleLinks = [["Check a Vehicle", "/vehicle/lookup"], ["Transfer Ownership", "/vehicle/transfer"], ["Book a PUC Check", "/vehicle/puc"], ["Vehicle Documents", "/account"]];
+
+export function SiteShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mega, setMega] = useState<"licence" | "vehicle" | null>(null);
+  return <>
+    <a href="#main-content" className="skip-link">Skip to main content</a>
+    <div className="bg-[#111827] px-4 py-1.5 text-center text-[0.72rem] leading-snug text-slate-200">Independent hackathon prototype. Not affiliated with or endorsed by any government body.</div>
+    <div className="bg-blue-90 text-blue-10"><div className="page-wrap flex min-h-10 items-center gap-3 overflow-x-auto text-xs"><Link href="/" className="utility-button"><Home className="size-4" strokeWidth={1.75} aria-hidden="true" />Home</Link><span className="hidden h-4 w-px bg-white/25 sm:block" /><RegionTrigger /><Link href="/about/mocked#accessibility" className="utility-button hidden md:inline-flex">Screen reader access</Link><AccessibilityControls /></div></div>
+    <header className="border-b border-line bg-surface"><div className="page-wrap flex min-h-[82px] items-center gap-3 py-3"><div className="grid h-[58px] w-12 shrink-0 place-items-center rounded-sm border border-line bg-bg px-1 text-center text-[0.52rem] font-bold leading-tight text-blue-80" aria-hidden="true">CIVIC<br />PORTAL</div><div className="min-w-0 leading-tight"><p className="font-devanagari text-xs font-semibold text-blue-80 sm:text-sm">सड़क परिवहन नागरिक सेवाएं</p><p className="mt-1 text-xs font-bold text-blue-90 sm:text-sm">Citizen Transport Services</p><p className="hidden text-xs text-ink-3 md:block">Independent service design prototype</p></div><Link href="/" className="ml-auto text-right no-underline" translate="no"><span className="block text-lg font-bold tracking-wide text-blue-70 sm:text-2xl">PARIVAHAN SEWA</span><span className="hidden text-[0.62rem] tracking-[0.16em] text-ink-3 sm:block">SERVICES AROUND YOUR SITUATION</span></Link></div></header>
+    <nav className="sticky top-0 z-50 bg-blue-70 text-white shadow-1" aria-label="Primary navigation"><div className="page-wrap relative flex min-h-[54px] items-center gap-1">
+      <Link href="/services" className="nav-link">All Services</Link>
+      <button className="nav-link hidden lg:flex" aria-expanded={mega === "licence"} onClick={() => setMega(mega === "licence" ? null : "licence")}>Licence Services<ChevronDown className="size-4" aria-hidden="true" /></button>
+      <button className="nav-link hidden lg:flex" aria-expanded={mega === "vehicle"} onClick={() => setMega(mega === "vehicle" ? null : "vehicle")}>Vehicle Services<ChevronDown className="size-4" aria-hidden="true" /></button>
+      <Link href="/challans" className="nav-link hidden md:flex">Challans</Link>
+      <div className="ml-auto hidden items-center gap-2 md:flex"><Link href="/sos" className={buttonVariants({ variant: "inverse", size: "sm" })}><HeartPulse className="size-4" strokeWidth={1.75} aria-hidden="true" />Golden Hour</Link><AssistTrigger size="sm" /><AccountMenu /></div>
+      <button className="ml-auto grid size-12 place-items-center rounded-sm hover:bg-white/15 md:hidden" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} onClick={() => setMobileOpen((value) => !value)}>{mobileOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}</button>
+      {mega && <div className="absolute inset-x-0 top-full hidden border-b-4 border-blue-70 bg-surface text-ink shadow-2 lg:block"><div className="grid grid-cols-2 gap-10 px-6 py-6"><div><p className="eyebrow text-ink-3">{mega === "licence" ? "Licence Situations" : "Vehicle Situations"}</p><div className="mt-3 grid grid-cols-2 gap-2">{(mega === "licence" ? licenceLinks : vehicleLinks).map(([label, href]) => <Link key={href} href={href} onClick={() => setMega(null)} className="rounded-sm p-3 font-medium text-ink hover:bg-blue-05 hover:text-blue-70">{label}</Link>)}</div></div><div className="rounded bg-blue-05 p-5"><p className="font-semibold text-blue-90">You do not need to know the department</p><p className="mt-2 text-sm text-ink-2">Licence services run on Sarathi. Vehicle services run on Vahan. You should not need to know which one owns your problem.</p></div></div></div>}
+    </div>{mobileOpen && <div className="border-t border-white/20 bg-blue-80 px-4 pb-5 md:hidden"><div className="grid gap-1 pt-3">{[...licenceLinks, ...vehicleLinks, ["Review Challans", "/challans"], ["What Is Mocked", "/about/mocked"]].map(([label, href]) => <Link key={href} href={href} onClick={() => setMobileOpen(false)} className="min-h-[46px] rounded-sm px-3 py-3 font-medium text-white hover:bg-white/10">{label}</Link>)}</div></div>}</nav>
+    <main id="main-content" tabIndex={-1}>{children}</main>
+    <footer className="mt-16 bg-blue-90 pb-24 pt-12 text-blue-10"><div className="page-wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-5"><FooterColumn title="Licence" items={licenceLinks} /><FooterColumn title="Vehicle" items={vehicleLinks} /><FooterColumn title="Challans" items={[["Review Inbox", "/challans"], ["Pay Online", "/challans/CH-DEMO-104/pay"], ["Contest Online", "/challans/CH-DEMO-104/contest"]]} /><FooterColumn title="Support" items={[["Assisted Mode", "/assist"], ["Golden Hour", "/sos"], ["Track Applications", "/account/applications"]]} /><FooterColumn title="Prototype" items={[["What Is Mocked", "/about/mocked"], ["All Services", "/services"], ["Sign In", "/login"]]} /></div><div className="page-wrap mt-10 border-t border-white/20 pt-5 text-xs leading-relaxed text-blue-10">This independent prototype does not connect to Sarathi, Vahan, eChallan, DigiLocker, Aadhaar, 112, an insurer, a payment gateway, or any live government system.</div></footer>
+    <nav className="fixed inset-x-0 bottom-0 z-[90] grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-3 md:hidden" aria-label="Mobile navigation"><MobileLink href="/" label="Home" icon={Home} active={pathname === "/"} /><MobileLink href="/services" label="Services" icon={FileText} active={pathname === "/services"} /><button className="flex min-h-[62px] flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold text-saffron" onClick={() => window.dispatchEvent(new CustomEvent("parivahan:assist"))}><Sparkles className="size-5" strokeWidth={1.75} aria-hidden="true" />Assist</button><MobileLink href="/sos" label="SOS" icon={HeartPulse} active={pathname === "/sos"} /><MobileLink href="/account" label="Account" icon={CircleUserRound} active={pathname.startsWith("/account")} /></nav>
+    <AssistDialog />
+  </>;
+}
+
+function FooterColumn({ title, items }: { title: string; items: string[][] }) { return <div><p className="font-bold text-white">{title}</p><ul className="mt-3 space-y-2 text-sm">{items.map(([label, href]) => <li key={href}><Link href={href} className="text-blue-10 hover:text-white">{label}</Link></li>)}</ul></div>; }
+function MobileLink({ href, label, icon: Icon, active }: { href: string; label: string; icon: typeof Home; active: boolean }) { return <Link href={href} aria-current={active ? "page" : undefined} className={cn("flex min-h-[62px] flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold no-underline", active ? "text-blue-70" : "text-ink-3")}><Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />{label}</Link>; }

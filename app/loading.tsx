@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="page-wrap py-16" aria-live="polite"><div className="rounded border border-blue-10 bg-blue-05 p-6"><p className="font-semibold text-blue-90">Loading service…</p><p className="mt-1 text-sm text-ink-2">Keeping your current step while the next screen is prepared.</p></div></div>}

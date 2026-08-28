@@ -7,3 +7,6 @@ coverage
 .env.local
 .DS_Store
 *.tsbuildinfo
+screenshots/
+.playwright-mcp/
+/*.png

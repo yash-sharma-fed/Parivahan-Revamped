@@ -1,22 +1,33 @@
 import { describe, expect, it } from "vitest";
-import citizens from "@/data/citizens.json";
+import { challansFor, getPersona, vehicleRuleInput, type ResolutionState } from "@/lib/personas";
 import { getStatePack, projectFinishDate, runLicenceChecks, runVehicleChecks, sortBlockersByLeadTime } from "@/lib/rules";
 import type { VehicleRuleInput } from "@/lib/rules/schema";
 
 const asOf = new Date("2026-08-28T00:00:00.000Z");
+const nothingResolved: ResolutionState = { paidChallans: [], contestedChallans: [] };
 
-function vehicleFor(id: string): VehicleRuleInput {
-  const citizen = citizens.find((item) => item.id === id);
-  if (!citizen) throw new Error(`Missing citizen ${id}`);
-  return { ...citizen.vehicle, stateCode: citizen.stateCode } as VehicleRuleInput;
+function vehicleFor(id: string, state: ResolutionState = nothingResolved): VehicleRuleInput {
+  return vehicleRuleInput(getPersona(id), state);
 }
 
 describe("vehicle rules", () => {
-  it("returns no blockers for a clean citizen", () => {
+  it("blocks a transfer while camera challans remain open", () => {
     const report = runVehicleChecks(vehicleFor("citizen-clean"), asOf);
+    expect(report.blockers.map((item) => item.id)).toEqual(["challans_clear"]);
+    expect(report.rto).toBe("Bengaluru South");
+  });
+
+  it("clears every check once the open challans are paid", () => {
+    const paidChallans = challansFor("KA05ZZ0000").map((challan) => challan.id);
+    const report = runVehicleChecks(vehicleFor("citizen-clean", { paidChallans, contestedChallans: [] }), asOf);
     expect(report.blockers).toHaveLength(0);
     expect(report.projectedFinishDate).toBe("2026-08-28");
-    expect(report.rto).toBe("Bengaluru South");
+  });
+
+  it("keeps the vehicle held when a challan is contested rather than paid", () => {
+    const contestedChallans = challansFor("KA05ZZ0000").map((challan) => challan.id);
+    const report = runVehicleChecks(vehicleFor("citizen-clean", { paidChallans: [], contestedChallans }), asOf);
+    expect(report.blockers.map((item) => item.id)).toEqual(["challans_clear"]);
   });
 
   it("sorts three blockers by longest possible lead time", () => {

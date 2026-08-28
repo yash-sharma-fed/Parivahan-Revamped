@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next";
+export default function manifest():MetadataRoute.Manifest { return { name:"Parivahan Sewa Revamp", short_name:"Parivahan", description:"Independent citizen-first transport services prototype.", start_url:"/", display:"standalone", background_color:"#F4F7FB", theme_color:"#062A54", icons:[{ src:"/icons/app-192.png", sizes:"192x192", type:"image/png", purpose:"maskable" },{ src:"/icons/app-512.png", sizes:"512x512", type:"image/png", purpose:"maskable" }] }; }

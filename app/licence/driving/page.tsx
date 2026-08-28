@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, CalendarCheck, CheckCircle2, ShieldCheck } from "lucide-react";
+import { PageHeader } from "@/components/layout/page-header";
+import { buttonVariants } from "@/components/ui/button";
+export const metadata:Metadata={title:"Driving Licence",description:"Run learner age and identity checks before booking a driving test."};
+export default function DrivingOverview(){return <><PageHeader eyebrow="Driving Licence" title="Check Eligibility Before Booking a Test" description="The pre-flight check confirms learner age, identity match, and whether a recognised driving school certificate removes the test visit."><Link href="/licence/driving/apply" className={buttonVariants({variant:"primary",size:"lg"})}>Run Pre-flight Check<ArrowRight className="size-5" aria-hidden="true"/></Link></PageHeader><div className="page-wrap section-space grid gap-4 md:grid-cols-3">{[[ShieldCheck,"Learner Age","The learner’s licence must be at least 30 days old."],[CheckCircle2,"Identity Match","The RTO name and identity record must match exactly."],[CalendarCheck,"Test or Faceless","A recognised school certificate can waive the driving test."]].map(([Icon,title,copy])=><div key={String(title)} className="rounded border border-line bg-surface p-6 shadow-1"><Icon className="size-7 text-blue-70" strokeWidth={1.75} aria-hidden="true"/><h2 className="mt-4 text-lg font-semibold">{String(title)}</h2><p className="mt-2 text-sm text-ink-2">{String(copy)}</p></div>)}</div></>}
