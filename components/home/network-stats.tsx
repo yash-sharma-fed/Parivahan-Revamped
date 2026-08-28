@@ -2,6 +2,7 @@ import { ExternalLink, HeartHandshake, MapPin, PhoneCall, ShieldPlus } from "luc
 import Image from "next/image";
 import Link from "next/link";
 import { Counter } from "./counter";
+import { CorridorMap } from "./corridor-map";
 import { helplines, landmarks, networkStats, protections, sources } from "@/lib/facts";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
@@ -68,7 +69,11 @@ export function NetworkStats() {
         </li>)}
       </ul>
 
-      <div className="mt-10 grid gap-4 lg:grid-cols-[1fr_1fr]">
+      <h3 className="mt-12 text-xl font-bold">Trace a corridor</h3>
+      <p className="mt-1 max-w-2xl text-sm text-blue-10">Pick a highway to see where it runs, how long it is, and when it opened. Switch to your state to see only the corridors that serve you.</p>
+      <div className="mt-5"><CorridorMap /></div>
+
+      <div className="mt-12 grid gap-4 lg:grid-cols-[1fr_1fr]">
         <div className="rounded-lg border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
           <p className="flex items-center gap-2 font-semibold"><ShieldPlus className="size-5 text-[#7FD8A8]" aria-hidden="true" />PM-RAHAT cover</p>
           <p className="mt-2 text-3xl font-bold">{inr.format(protections.rahatCover)}</p>

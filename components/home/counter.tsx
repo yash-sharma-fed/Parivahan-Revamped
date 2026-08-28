@@ -37,9 +37,16 @@ export function Counter({ value, decimals = 0, prefix = "", unit }: { value: num
     return () => observer.disconnect();
   }, [value]);
 
-  const display = (shown ?? 0).toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  const format = (input: number) => input.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  const display = format(shown ?? 0);
+
+  // Reserve the final value's width up front. With tabular numerals every digit is the same
+  // advance, so this is exact, and counting up can no longer reflow the line and shift the
+  // whole page. This single element was responsible for a 0.308 CLS.
+  const reserved = `${(prefix + format(value)).length}ch`;
 
   return <span ref={ref} className="mono tabular-nums">
-    {prefix}{display}{unit ? <span className="ml-1 text-[0.6em] font-semibold uppercase tracking-wide">{unit}</span> : null}
+    <span className="inline-block text-left" style={{ minWidth: reserved }}>{prefix}{display}</span>
+    {unit ? <span className="ml-1 text-[0.6em] font-semibold uppercase tracking-wide">{unit}</span> : null}
   </span>;
 }

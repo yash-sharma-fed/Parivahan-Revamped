@@ -7,9 +7,9 @@ import { LocaleProvider } from "@/components/locale/locale-provider";
 import { PwaRegister } from "@/components/pwa-register";
 import { DemoStateProvider } from "@/components/state/demo-state";
 
-const noto = Noto_Sans({ subsets:["latin","devanagari"], variable:"--font-noto", display:"swap" });
-const notoDevanagari = Noto_Sans_Devanagari({ subsets:["devanagari"], variable:"--font-noto-devanagari", display:"swap" });
-const plexMono = IBM_Plex_Mono({ weight:["400","600"], subsets:["latin"], variable:"--font-plex-mono", display:"swap" });
+const noto = Noto_Sans({ subsets:["latin","devanagari"], variable:"--font-noto", display:"optional", adjustFontFallback:true });
+const notoDevanagari = Noto_Sans_Devanagari({ subsets:["devanagari"], variable:"--font-noto-devanagari", display:"optional", adjustFontFallback:true });
+const plexMono = IBM_Plex_Mono({ weight:["400","600"], subsets:["latin"], variable:"--font-plex-mono", display:"optional" });
 
 export const metadata: Metadata = {
   metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://parivahan-revamped.example"),

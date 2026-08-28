@@ -19,9 +19,12 @@ export function SignedOutGate({ title, description, children }: { title: string;
   const { signedIn, ready, signIn, switchPersona } = useDemoState();
   const router = useRouter();
 
-  // Until localStorage has been read, render nothing rather than flashing the gate at a
-  // signed-in citizen on every page load.
-  if (!ready) return <div className="page-wrap section-space" aria-busy="true"><div className="h-64 animate-pulse rounded-lg bg-line-2 motion-reduce:animate-none" /></div>;
+  // Until the stored session has been read we cannot know which of the two states to show.
+  // Reserve the height of the sign-in panel, which is what a first-time visitor gets, so
+  // the common path resolves with no layout shift at all.
+  if (!ready) return <div className="page-wrap section-space" aria-busy="true">
+    <div className="mx-auto min-h-[811px] max-w-2xl sm:min-h-[554px]" />
+  </div>;
   if (signedIn) return <>{children}</>;
 
   function enter(personaId: string) {
