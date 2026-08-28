@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ChevronLeft, ChevronRight, FileUp, ShieldCheck } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, FileUp, RotateCcw, ShieldCheck } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useDemoState } from "@/components/state/demo-state";
+import { useDraft, useStepHistory } from "@/lib/use-draft";
 
 const steps=["Eligibility","Identity","Personal Details","Vehicle Class","Documents","Payment and Test"];
 type Values={age:string;state:string;consent:boolean;fullName:string;guardian:string;permanentAddress:string;currentAddress:string;sameAddress:boolean;classes:string[];addressDoc:boolean;photo:boolean;signature:boolean;payment:string;slot:string};
 const initial:Values={age:"",state:"Karnataka",consent:false,fullName:"",guardian:"",permanentAddress:"",currentAddress:"",sameAddress:false,classes:[],addressDoc:false,photo:false,signature:false,payment:"",slot:""};
 
-export function LearnerApplication(){const [step,setStep]=useState(0);const [values,setValues]=useState(initial);const [errors,setErrors]=useState<Record<string,string>>({});const [submitted,setSubmitted]=useState(false);const {createLearnerApplication}=useDemoState();
-  function patch<K extends keyof Values>(key:K,value:Values[K]){setValues((current)=>({...current,[key]:value}));setErrors((current)=>{const next={...current};delete next[key];return next;});}
+export function LearnerApplication(){const {values,setValues,step,setStep,ready,restored,clear,discardRestoreNotice}=useDraft<Values>("learner-licence",initial);const [errors,setErrors]=useState<Record<string,string>>({});const [submitted,setSubmitted]=useState(false);const {createLearnerApplication}=useDemoState();
+  useStepHistory(step,setStep,ready);
+  function patch<K extends keyof Values>(key:K,value:Values[K]){setValues((current: Values)=>({...current,[key]:value}));setErrors((current)=>{const next={...current};delete next[key];return next;});}
   function focusFirstError(next:Record<string,string>){setErrors(next);requestAnimationFrame(()=>document.querySelector<HTMLElement>("[aria-invalid='true'],[data-error-focus='true']")?.focus());}
   function next(event:FormEvent){event.preventDefault();const nextErrors:Record<string,string>={};
     if(step===0&&!values.age)nextErrors.age="Choose the age group that applies.";
@@ -21,9 +23,18 @@ export function LearnerApplication(){const [step,setStep]=useState(0);const [val
     if(step===4&&(!values.addressDoc||!values.photo||!values.signature))nextErrors.documents="Upload all 3 required documents. Each row explains its accepted file.";
     if(step===5){if(!values.payment)nextErrors.payment="Choose a payment method.";if(!values.slot)nextErrors.slot="Choose when to take the online test.";}
     if(Object.keys(nextErrors).length){focusFirstError(nextErrors);return;}
-    if(step===5){createLearnerApplication();setSubmitted(true);return;}setStep((current)=>current+1);window.scrollTo({top:0,behavior:"smooth"});}
+    if(step===5){createLearnerApplication();clear();setSubmitted(true);return;}setStep(step+1);window.scrollTo({top:0,behavior:"smooth"});}
   if(submitted)return <div className="mx-auto max-w-2xl rounded-lg border border-green bg-green-10 p-6 text-center shadow-2 sm:p-9"><span className="mx-auto grid size-14 place-items-center rounded-full bg-green text-white"><Check className="size-7" aria-hidden="true"/></span><p className="eyebrow mt-5 text-green">Application Confirmed</p><h1 className="mt-2 text-3xl font-bold">Your Online Test Is Ready</h1><p className="mt-3 text-ink-2">Payment is recorded and the application thread is live. No real payment or government record was created.</p><p className="mono mt-5 rounded border border-green/30 bg-white p-3 font-semibold">LL-KA05-2026-0000</p><div className="mt-6 flex flex-col gap-2 sm:flex-row"><Link href="/licence/learner/test" className={`${buttonVariants({variant:"primary"})} flex-1`}>Start the 10-Question Test<ChevronRight className="size-5" aria-hidden="true"/></Link><Link href="/account/applications/LL-KA05-2026-0000" className={`${buttonVariants({variant:"secondary"})} flex-1`}>Open Application Thread</Link></div></div>;
-  return <div className="page-wrap section-space"><div className="mx-auto max-w-4xl"><div className="mb-6 overflow-x-auto"><ol className="flex min-w-[680px]">{steps.map((label,index)=><li key={label} className={`min-w-0 flex-1 border-b-4 px-2 pb-3 text-xs ${index<step?"border-green text-green":index===step?"border-blue-70 font-bold text-blue-70":"border-line text-ink-3"}`}><span className="block">Step {index+1}</span><span className="text-sm">{label}</span></li>)}</ol></div><form onSubmit={next} noValidate className="rounded-lg border border-line bg-surface p-5 shadow-1 sm:p-8"><p className="eyebrow text-blue-70">Step {step+1} of 6</p>{step===0&&<Eligibility values={values} patch={patch} errors={errors}/>} {step===1&&<Identity values={values} patch={patch} errors={errors}/>} {step===2&&<Personal values={values} patch={patch} errors={errors}/>} {step===3&&<VehicleClass values={values} patch={patch} errors={errors}/>} {step===4&&<Documents values={values} patch={patch} errors={errors}/>} {step===5&&<Payment values={values} patch={patch} errors={errors}/>}<div className="mt-8 flex flex-col-reverse gap-2 border-t border-line pt-5 sm:flex-row sm:justify-end">{step>0&&<Button variant="quiet" onClick={()=>setStep((current)=>current-1)}><ChevronLeft className="size-5" aria-hidden="true"/>Back</Button>}<Button type="submit">{step===5?"Pay ₹200 and Confirm":"Save and Continue"}<ChevronRight className="size-5" aria-hidden="true"/></Button></div></form></div></div>;
+  if(!ready)return <div className="page-wrap section-space" aria-busy="true"><div className="mx-auto h-96 max-w-4xl animate-pulse rounded-lg bg-line-2 motion-reduce:animate-none"/></div>;
+  return <div className="page-wrap section-space"><div className="mx-auto max-w-4xl">
+    {restored&&<div className="mb-5 flex flex-col gap-3 rounded border border-blue-70 bg-blue-05 p-4 sm:flex-row sm:items-center" role="status">
+      <RotateCcw className="size-5 shrink-0 text-blue-70" aria-hidden="true"/>
+      <p className="text-sm text-ink-2"><b className="text-ink">We kept your answers.</b> Picked up from step {step+1}, saved {new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"}).format(restored)}.</p>
+      <div className="flex gap-2 sm:ml-auto">
+        <Button size="sm" variant="quiet" onClick={()=>{clear();discardRestoreNotice();}}>Start over</Button>
+        <Button size="sm" variant="secondary" onClick={discardRestoreNotice}>Continue</Button>
+      </div>
+    </div>}<div className="mb-6 overflow-x-auto"><ol className="flex min-w-[680px]">{steps.map((label,index)=><li key={label} className={`min-w-0 flex-1 border-b-4 px-2 pb-3 text-xs ${index<step?"border-green text-green":index===step?"border-blue-70 font-bold text-blue-70":"border-line text-ink-3"}`}><span className="block">Step {index+1}</span><span className="text-sm">{label}</span></li>)}</ol></div><form onSubmit={next} noValidate className="rounded-lg border border-line bg-surface p-5 shadow-1 sm:p-8"><p className="eyebrow text-blue-70">Step {step+1} of 6</p>{step===0&&<Eligibility values={values} patch={patch} errors={errors}/>} {step===1&&<Identity values={values} patch={patch} errors={errors}/>} {step===2&&<Personal values={values} patch={patch} errors={errors}/>} {step===3&&<VehicleClass values={values} patch={patch} errors={errors}/>} {step===4&&<Documents values={values} patch={patch} errors={errors}/>} {step===5&&<Payment values={values} patch={patch} errors={errors}/>}<div className="mt-8 flex flex-col-reverse gap-2 border-t border-line pt-5 sm:flex-row sm:justify-end">{step>0&&<Button variant="quiet" onClick={()=>setStep(step-1)}><ChevronLeft className="size-5" aria-hidden="true"/>Back</Button>}<Button type="submit">{step===5?"Pay ₹200 and Confirm":"Save and Continue"}<ChevronRight className="size-5" aria-hidden="true"/></Button></div></form></div></div>;
 }
 
 type StepProps={values:Values;patch:<K extends keyof Values>(key:K,value:Values[K])=>void;errors:Record<string,string>};

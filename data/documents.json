@@ -1,0 +1,197 @@
+{
+  "citizen-clean": [
+    {
+      "id": "aadhaar",
+      "kind": "identity",
+      "title": "Aadhaar (masked)",
+      "issuer": "UIDAI",
+      "holderName": "Ananya Rao",
+      "dateOfBirth": "1999-02-11",
+      "address": "12, 4th Cross, Jayanagar, Bengaluru 560041",
+      "reference": "XXXX XXXX 4417",
+      "validTo": null
+    },
+    {
+      "id": "pan",
+      "kind": "identity",
+      "title": "PAN card",
+      "issuer": "Income Tax Department",
+      "holderName": "Ananya Rao",
+      "dateOfBirth": "1999-02-11",
+      "address": null,
+      "reference": "XXXXX4417X",
+      "validTo": null
+    },
+    {
+      "id": "electricity",
+      "kind": "address",
+      "title": "Electricity bill",
+      "issuer": "State distribution utility",
+      "holderName": "Ananya Rao",
+      "dateOfBirth": null,
+      "address": "12, 4th Cross, Jayanagar, Bengaluru 560041",
+      "reference": "Bill 2026-07",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "photo",
+      "kind": "photo",
+      "title": "Passport photograph",
+      "issuer": "Self uploaded",
+      "holderName": "Ananya Rao",
+      "dateOfBirth": null,
+      "address": null,
+      "reference": "Recent, plain background",
+      "validTo": null
+    },
+    {
+      "id": "signature",
+      "kind": "signature",
+      "title": "Signature specimen",
+      "issuer": "Self uploaded",
+      "holderName": "Ananya Rao",
+      "dateOfBirth": null,
+      "address": null,
+      "reference": "Black ink on white",
+      "validTo": null
+    }
+  ],
+  "citizen-three-blockers": [
+    {
+      "id": "aadhaar",
+      "kind": "identity",
+      "title": "Aadhaar (masked)",
+      "issuer": "UIDAI",
+      "holderName": "Kabir Kulkarne",
+      "dateOfBirth": "1996-08-03",
+      "address": "8, Model Colony, Shivajinagar, Pune 411005",
+      "reference": "XXXX XXXX 8823",
+      "validTo": null
+    },
+    {
+      "id": "pan",
+      "kind": "identity",
+      "title": "PAN card",
+      "issuer": "Income Tax Department",
+      "holderName": "Kabir Kulkarni",
+      "dateOfBirth": "1996-08-03",
+      "address": null,
+      "reference": "XXXXX8823K",
+      "validTo": null
+    },
+    {
+      "id": "electricity",
+      "kind": "address",
+      "title": "Electricity bill",
+      "issuer": "State distribution utility",
+      "holderName": "Kabir Kulkarni",
+      "dateOfBirth": null,
+      "address": "8, Model Colony, Shivajinagar, Pune 411005",
+      "reference": "Bill 2026-07",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "photo",
+      "kind": "photo",
+      "title": "Passport photograph",
+      "issuer": "Self uploaded",
+      "holderName": "Kabir Kulkarni",
+      "dateOfBirth": null,
+      "address": null,
+      "reference": "Recent, plain background",
+      "validTo": null
+    }
+  ],
+  "citizen-interstate-transfer": [
+    {
+      "id": "aadhaar",
+      "kind": "identity",
+      "title": "Aadhaar (masked)",
+      "issuer": "UIDAI",
+      "holderName": "Meera Sharma",
+      "dateOfBirth": "1994-11-27",
+      "address": "44, Rajouri Garden, New Delhi 110027",
+      "reference": "XXXX XXXX 5590",
+      "validTo": null
+    },
+    {
+      "id": "electricity",
+      "kind": "address",
+      "title": "Electricity bill",
+      "issuer": "State distribution utility",
+      "holderName": "Meera Sharma",
+      "dateOfBirth": null,
+      "address": "7, Indiranagar, Bengaluru 560038",
+      "reference": "Bill 2026-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "photo",
+      "kind": "photo",
+      "title": "Passport photograph",
+      "issuer": "Self uploaded",
+      "holderName": "Meera Sharma",
+      "dateOfBirth": null,
+      "address": null,
+      "reference": "Recent, plain background",
+      "validTo": null
+    },
+    {
+      "id": "signature",
+      "kind": "signature",
+      "title": "Signature specimen",
+      "issuer": "Self uploaded",
+      "holderName": "Meera Sharma",
+      "dateOfBirth": null,
+      "address": null,
+      "reference": "Black ink on white",
+      "validTo": null
+    }
+  ],
+  "citizen-paper-record": [
+    {
+      "id": "aadhaar",
+      "kind": "identity",
+      "title": "Aadhaar (masked)",
+      "issuer": "UIDAI",
+      "holderName": "Farhan Sheikh",
+      "dateOfBirth": "1971-06-19",
+      "address": "3, Relief Road, Ahmedabad 380001",
+      "reference": "XXXX XXXX 0417",
+      "validTo": null
+    },
+    {
+      "id": "electricity",
+      "kind": "address",
+      "title": "Electricity bill",
+      "issuer": "State distribution utility",
+      "holderName": "Farhan Sheikh",
+      "dateOfBirth": null,
+      "address": "3, Relief Road, Ahmedabad 380001",
+      "reference": "Bill 2025-11",
+      "validTo": "2026-02-28"
+    },
+    {
+      "id": "medical",
+      "kind": "medical",
+      "title": "Medical certificate, Form 1A",
+      "issuer": "Registered medical practitioner",
+      "holderName": "Farhan Sheikh",
+      "dateOfBirth": "1971-06-19",
+      "address": null,
+      "reference": "Form 1A",
+      "validTo": "2026-09-30"
+    },
+    {
+      "id": "photo",
+      "kind": "photo",
+      "title": "Passport photograph",
+      "issuer": "Self uploaded",
+      "holderName": "Farhan Sheikh",
+      "dateOfBirth": null,
+      "address": null,
+      "reference": "Recent, plain background",
+      "validTo": null
+    }
+  ]
+}

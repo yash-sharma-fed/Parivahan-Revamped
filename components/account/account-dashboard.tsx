@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Car, CheckCircle2, FileText, GraduationCap, HeartPulse, Plus, ReceiptText, ShieldAlert } from "lucide-react";
+import { Car, CheckCircle2, FileSearch, FileText, GraduationCap, HeartPulse, Plus, ReceiptText, ShieldAlert } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { useDemoState } from "@/components/state/demo-state";
 import { Card } from "@/components/ui/card";
@@ -105,6 +105,11 @@ export function AccountDashboard() {
         <Car className="size-6 text-green" aria-hidden="true" />
         <h2 className="mt-3 font-semibold">Public Vehicle Check</h2>
         <p className="mt-1 text-sm text-ink-2">Run a fresh rules check without signing in.</p>
+      </Link>
+      <Link href="/documents/check" className="rounded border border-line bg-surface p-5 text-ink no-underline shadow-1 hover:border-blue-60 sm:col-span-2">
+        <FileSearch className="size-6 text-blue-70" aria-hidden="true" />
+        <h2 className="mt-3 font-semibold">Document Readiness Check</h2>
+        <p className="mt-1 text-sm text-ink-2">Find a name or address mismatch before it costs you a second visit to the RTO.</p>
       </Link>
     </section>
   </div>;

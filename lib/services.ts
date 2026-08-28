@@ -1,11 +1,12 @@
 import type { LucideIcon } from "lucide-react";
-import { BadgeIndianRupee, Bike, Car, CircleUserRound, FileCheck2, Gauge, GraduationCap, HeartPulse, ReceiptText, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
+import { BadgeIndianRupee, Bike, Car, CircleUserRound, FileCheck2, FileSearch, Gauge, GraduationCap, HeartPulse, ReceiptText, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 
 export type DeliveryMode = "contactless" | "faceless" | "visit";
 export type ServiceItem = { title: string; description: string; href: string; mode: DeliveryMode; fee: string; duration: string; group: "licence" | "vehicle" | "challan" | "support"; icon: LucideIcon };
 
 export const services: ServiceItem[] = [
   { title: "Apply for a Learner’s Licence", description: "Complete identity checks, pay ₹200 for 1 vehicle class, book the online test, and receive the digital licence after passing.", href: "/licence/learner", mode: "contactless", fee: "₹200", duration: "30 to 45 min", group: "licence", icon: GraduationCap },
+  { title: "Check Documents Before You Apply", description: "Read your documents from DigiLocker and run the same cross-checks the counter runs, before you pay any fee.", href: "/documents/check", mode: "contactless", fee: "Free", duration: "Under 1 min", group: "support", icon: FileSearch },
   { title: "Apply for a Driving Licence", description: "Your learner’s licence must be at least 30 days old. A driving school certificate can remove the test visit.", href: "/licence/driving", mode: "visit", fee: "₹500", duration: "7 to 21 days", group: "licence", icon: CircleUserRound },
   { title: "Renew a Driving Licence", description: "Apply up to 1 year before expiry. A medical certificate is required for transport categories and applicants over 40.", href: "/licence", mode: "faceless", fee: "₹200", duration: "5 to 10 days", group: "licence", icon: RefreshCw },
   { title: "Check a Vehicle", description: "See registration status, fuel type, insurance, PUC, and finance status without signing in.", href: "/vehicle/lookup", mode: "contactless", fee: "Free", duration: "Under 1 min", group: "vehicle", icon: Car },
