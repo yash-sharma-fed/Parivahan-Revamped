@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "effectiveFrom": "2026-08-01",
+  "stateCode": "KA",
+  "stateName": "Karnataka",
+  "coverage": "encoded",
+  "coverageNote": "Karnataka rules and service charges are encoded for this prototype.",
+  "rtoPrefixes": {
+    "KA01": "Bengaluru Central",
+    "KA03": "Bengaluru East",
+    "KA05": "Bengaluru South",
+    "KA41": "Jnanabharathi"
+  },
+  "fees": {
+    "learnerLicenceIssue": 150,
+    "learnerTest": 50,
+    "drivingTest": 300,
+    "drivingLicenceIssue": 200,
+    "hypothecationTermination": 100,
+    "ownershipTransferMotorcycle": 150,
+    "ownershipTransferCar": 300,
+    "noc": 0,
+    "recordBacklogEntry": 0,
+    "pucMotorcycle": 65,
+    "pucCar": 90
+  },
+  "leadTimeOverrides": {
+    "mobile_matches": [1, 4],
+    "aadhaar_name_match": [4, 10],
+    "hypothecation_clear": [7, 15],
+    "challans_clear": [1, 30],
+    "digital_record_exists": [7, 18],
+    "noc_required": [7, 21]
+  }
+}

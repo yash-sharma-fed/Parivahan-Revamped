@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "effectiveFrom": "2026-08-01",
+  "stateCode": "DL",
+  "stateName": "Delhi",
+  "coverage": "encoded",
+  "coverageNote": "Delhi rules and service charges are encoded for this prototype.",
+  "rtoPrefixes": {
+    "DL01": "Mall Road",
+    "DL03": "Sheikh Sarai",
+    "DL04": "Janakpuri",
+    "DL09": "Dwarka"
+  },
+  "fees": {
+    "learnerLicenceIssue": 150,
+    "learnerTest": 50,
+    "drivingTest": 300,
+    "drivingLicenceIssue": 200,
+    "hypothecationTermination": 100,
+    "ownershipTransferMotorcycle": 150,
+    "ownershipTransferCar": 300,
+    "noc": 0,
+    "recordBacklogEntry": 0,
+    "pucMotorcycle": 60,
+    "pucCar": 80
+  },
+  "leadTimeOverrides": {
+    "mobile_matches": [1, 3],
+    "aadhaar_name_match": [3, 10],
+    "hypothecation_clear": [7, 15],
+    "challans_clear": [1, 30],
+    "digital_record_exists": [10, 21],
+    "noc_required": [7, 30]
+  }
+}

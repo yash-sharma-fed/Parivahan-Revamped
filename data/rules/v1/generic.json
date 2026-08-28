@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "effectiveFrom": "2026-08-01",
+  "stateCode": "GEN",
+  "stateName": "Generic state guidance",
+  "coverage": "generic",
+  "coverageNote": "This state uses central fee guidance and generic lead times. Confirm state-specific charges before payment.",
+  "rtoPrefixes": {},
+  "fees": {
+    "learnerLicenceIssue": 150,
+    "learnerTest": 50,
+    "drivingTest": 300,
+    "drivingLicenceIssue": 200,
+    "hypothecationTermination": 100,
+    "ownershipTransferMotorcycle": 150,
+    "ownershipTransferCar": 300,
+    "noc": 0,
+    "recordBacklogEntry": 0,
+    "pucMotorcycle": 60,
+    "pucCar": 80
+  },
+  "checks": {
+    "puc_linked": {
+      "label": "Valid PUC is linked",
+      "consequence": "Registration renewal cannot proceed online until a valid PUC is linked.",
+      "fixChannel": "Visit an authorised PUC centre. The result normally links electronically.",
+      "feeKey": "pucCar",
+      "leadTimeDays": [0, 1]
+    },
+    "mobile_matches": {
+      "label": "Mobile number matches the RTO record",
+      "consequence": "A mismatch often appears as “vehicle details not found” during online services.",
+      "fixChannel": "Update the mobile number through the state vehicle service or the registering RTO.",
+      "fee": 0,
+      "leadTimeDays": [1, 3]
+    },
+    "aadhaar_name_match": {
+      "label": "Name matches the identity record",
+      "consequence": "Electronic identity verification can fail when even one character differs.",
+      "fixChannel": "Correct the RTO record or use the documented in-person identity route.",
+      "fee": 0,
+      "leadTimeDays": [3, 10]
+    },
+    "hypothecation_clear": {
+      "label": "Loan closure is recorded",
+      "consequence": "Ownership transfer cannot complete while the financier remains recorded.",
+      "fixChannel": "Collect the bank NOC and submit Form 35 for hypothecation termination.",
+      "feeKey": "hypothecationTermination",
+      "leadTimeDays": [7, 15]
+    },
+    "challans_clear": {
+      "label": "No outstanding challans",
+      "consequence": "An outstanding challan in any state can hold or refuse the transfer.",
+      "fixChannel": "Pay, contest, or resolve each challan before submitting the transfer.",
+      "fee": 0,
+      "leadTimeDays": [1, 30]
+    },
+    "digital_record_exists": {
+      "label": "Digital vehicle record exists",
+      "consequence": "No online vehicle service can start until the paper record is entered into the national register.",
+      "fixChannel": "Take the original RC to the registering RTO for backlog entry.",
+      "feeKey": "recordBacklogEntry",
+      "leadTimeDays": [7, 21]
+    },
+    "noc_required": {
+      "label": "Interstate NOC is ready",
+      "consequence": "An interstate ownership transfer needs a Form 28 NOC first.",
+      "fixChannel": "Apply to the current registering authority with Form 28 before the transfer.",
+      "feeKey": "noc",
+      "leadTimeDays": [7, 30]
+    },
+    "ll_age": {
+      "label": "Learner’s licence is at least 30 days old",
+      "consequence": "A driving test application cannot start until day 30.",
+      "fixChannel": "Wait until day 30. The projected eligible date is shown below.",
+      "fee": 0,
+      "leadTimeDays": [1, 30]
+    }
+  }
+}

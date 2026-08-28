@@ -1,0 +1,102 @@
+[
+  {
+    "id": "citizen-clean",
+    "displayName": "Ananya Rao",
+    "scenario": "All records are ready",
+    "stateCode": "KA",
+    "vehicle": {
+      "registrationNumber": "KA05ZZ0000",
+      "makeModel": "Ather 450X",
+      "vehicleClass": "electric",
+      "registrationYear": 2024,
+      "validPuc": true,
+      "recordPhoneMatches": true,
+      "recordName": "Ananya Rao",
+      "identityName": "Ananya Rao",
+      "hypothecationActive": false,
+      "outstandingChallans": 0,
+      "digitalRecord": true,
+      "transferToState": "KA"
+    },
+    "licence": {
+      "licenceNumber": "KA05 20260000000",
+      "learnerIssuedOn": "2026-06-10",
+      "drivingSchoolCertificate": true
+    }
+  },
+  {
+    "id": "citizen-three-blockers",
+    "displayName": "Kabir Kulkarni",
+    "scenario": "Bank NOC, identity correction, and PUC needed",
+    "stateCode": "MH",
+    "vehicle": {
+      "registrationNumber": "MH12ZZ0000",
+      "makeModel": "Maruti Suzuki Baleno",
+      "vehicleClass": "car",
+      "registrationYear": 2020,
+      "validPuc": false,
+      "recordPhoneMatches": true,
+      "recordName": "Kabir Kulkarni",
+      "identityName": "Kabir Kulkarne",
+      "hypothecationActive": true,
+      "outstandingChallans": 0,
+      "digitalRecord": true,
+      "transferToState": "MH"
+    },
+    "licence": {
+      "licenceNumber": "MH12 20260000000",
+      "learnerIssuedOn": "2026-08-15",
+      "drivingSchoolCertificate": false
+    }
+  },
+  {
+    "id": "citizen-interstate-transfer",
+    "displayName": "Meera Sharma",
+    "scenario": "Interstate transfer with cross-state challans",
+    "stateCode": "DL",
+    "vehicle": {
+      "registrationNumber": "DL09ZZ0000",
+      "makeModel": "TVS iQube",
+      "vehicleClass": "electric",
+      "registrationYear": 2022,
+      "validPuc": true,
+      "recordPhoneMatches": false,
+      "recordName": "Meera Sharma",
+      "identityName": "Meera Sharma",
+      "hypothecationActive": false,
+      "outstandingChallans": 2,
+      "digitalRecord": true,
+      "transferToState": "KA"
+    },
+    "licence": {
+      "licenceNumber": "DL09 20260000000",
+      "learnerIssuedOn": "2026-05-02",
+      "drivingSchoolCertificate": false
+    }
+  },
+  {
+    "id": "citizen-paper-record",
+    "displayName": "Farhan Sheikh",
+    "scenario": "Pre-2010 vehicle without a digital record",
+    "stateCode": "GJ",
+    "vehicle": {
+      "registrationNumber": "GJ01ZZ0000",
+      "makeModel": "Bajaj Chetak",
+      "vehicleClass": "motorcycle",
+      "registrationYear": 2007,
+      "validPuc": true,
+      "recordPhoneMatches": true,
+      "recordName": "Farhan Sheikh",
+      "identityName": "Farhan Sheikh",
+      "hypothecationActive": false,
+      "outstandingChallans": 0,
+      "digitalRecord": false,
+      "transferToState": "GJ"
+    },
+    "licence": {
+      "licenceNumber": "GJ01 20260000000",
+      "learnerIssuedOn": "2026-04-18",
+      "drivingSchoolCertificate": false
+    }
+  }
+]

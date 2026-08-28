@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "effectiveFrom": "2026-08-01",
+  "stateCode": "MH",
+  "stateName": "Maharashtra",
+  "coverage": "encoded",
+  "coverageNote": "Maharashtra rules and service charges are encoded for this prototype.",
+  "rtoPrefixes": {
+    "MH01": "Mumbai Central",
+    "MH02": "Mumbai West",
+    "MH12": "Pune",
+    "MH31": "Nagpur Urban"
+  },
+  "fees": {
+    "learnerLicenceIssue": 150,
+    "learnerTest": 50,
+    "drivingTest": 300,
+    "drivingLicenceIssue": 200,
+    "hypothecationTermination": 100,
+    "ownershipTransferMotorcycle": 150,
+    "ownershipTransferCar": 300,
+    "noc": 0,
+    "recordBacklogEntry": 0,
+    "pucMotorcycle": 60,
+    "pucCar": 80
+  },
+  "leadTimeOverrides": {
+    "mobile_matches": [1, 5],
+    "aadhaar_name_match": [3, 12],
+    "hypothecation_clear": [7, 15],
+    "challans_clear": [1, 30],
+    "digital_record_exists": [10, 20],
+    "noc_required": [10, 30]
+  }
+}
