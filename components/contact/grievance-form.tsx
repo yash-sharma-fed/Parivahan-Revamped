@@ -25,7 +25,7 @@ const CATEGORIES: { value: RtsServiceKey | "other"; label: string }[] = [
  */
 export function GrievanceForm() {
   const { region } = useLocale();
-  const { persona, signedIn } = useDemoState();
+  const { signedIn } = useDemoState();
   const [category, setCategory] = useState<RtsServiceKey | "other">("learner-licence");
   const [reference, setReference] = useState("");
   const [filedOn, setFiledOn] = useState("");

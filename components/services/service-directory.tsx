@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check, Search, Sparkles, X } from "lucide-react";
+import { Check, Search, Sparkles, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ModeTag } from "@/components/ui/mode-tag";
 import { groupBlurb, groupLabel, services, type DeliveryMode, type ServiceGroup, type ServiceItem } from "@/lib/services";

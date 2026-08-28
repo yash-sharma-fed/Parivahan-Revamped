@@ -69,8 +69,8 @@ export function NetworkStats() {
         </li>)}
       </ul>
 
-      <h3 className="mt-12 text-xl font-bold">Trace a corridor</h3>
-      <p className="mt-1 max-w-2xl text-sm text-blue-10">Pick a highway to see where it runs, how long it is, and when it opened. Switch to your state to see only the corridors that serve you.</p>
+      <h3 className="mt-12 text-xl font-semibold">Trace a national highway</h3>
+      <p className="mt-1 max-w-2xl text-sm text-blue-10">Explore eleven major highways across India on the official national outline published by the Survey of India.</p>
       <div className="mt-5"><CorridorMap /></div>
 
       <div className="mt-12 grid gap-4 lg:grid-cols-[1fr_1fr]">

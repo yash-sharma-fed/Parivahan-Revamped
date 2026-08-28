@@ -18,10 +18,10 @@ const licenceLinks = [["Learner’s Licence", "/licence/learner"], ["Driving Lic
 const vehicleLinks = [["Check a Vehicle", "/vehicle/lookup"], ["Transfer Ownership", "/vehicle/transfer"], ["Book a PUC Check", "/vehicle/puc"], ["Vehicle Documents", "/account"]];
 
 const emblemSlots = [
-  { label: "Ministry of Road Transport and Highways", detail: "morth.gov.in", href: "https://morth.gov.in/" },
-  { label: "Parivahan Sewa", detail: "Vahan and Sarathi", href: "https://parivahan.gov.in/" },
-  { label: "DigiLocker", detail: "digilocker.gov.in", href: "https://www.digilocker.gov.in/" },
-  { label: "National Highways Authority of India", detail: "nhai.gov.in", href: "https://nhai.gov.in/" },
+  { label: "Ministry of Road Transport and Highways", mark: "MoRTH", href: "https://morth.gov.in/" },
+  { label: "Parivahan Sewa", mark: "PARIVAHAN", href: "https://parivahan.gov.in/" },
+  { label: "DigiLocker", mark: "DIGILOCKER", href: "https://www.digilocker.gov.in/" },
+  { label: "National Highways Authority of India", mark: "NHAI", href: "https://nhai.gov.in/" },
 ];
 
 type MegaItem = { label: string; href: string; icon: typeof Home; hint: string; mode: DeliveryMode };
@@ -54,7 +54,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <a href="#main-content" className="skip-link">Skip to main content</a>
     <div className="bg-[#111827] px-4 py-1.5 text-center text-[0.72rem] leading-snug text-slate-200">Independent hackathon prototype. Not affiliated with or endorsed by any government body.</div>
     <div className="bg-blue-90 text-blue-10"><div className="page-wrap flex min-h-10 items-center gap-3 overflow-x-auto text-xs"><Link href="/" className="utility-button"><Home className="size-4" strokeWidth={1.75} aria-hidden="true" />Home</Link><span className="hidden h-4 w-px bg-white/25 sm:block" /><RegionTrigger /><Link href="/about/mocked#accessibility" className="utility-button hidden md:inline-flex">Screen reader access</Link><AccessibilityControls /></div></div>
-    <header className="border-b border-line bg-surface"><div className="page-wrap flex min-h-[82px] items-center gap-3 py-3"><div className="grid h-[58px] w-12 shrink-0 place-items-center rounded-sm border border-line bg-bg px-1 text-center text-[0.52rem] font-bold leading-tight text-blue-80" aria-hidden="true">CIVIC<br />PORTAL</div><div className="min-w-0 leading-tight"><p className="font-devanagari text-xs font-semibold text-blue-80 sm:text-sm">सड़क परिवहन नागरिक सेवाएं</p><p className="mt-1 text-xs font-bold text-blue-90 sm:text-sm">Citizen Transport Services</p><p className="hidden text-xs text-ink-3 md:block">Independent service design prototype</p></div><Link href="/" className="ml-auto text-right no-underline" translate="no"><span className="block text-lg font-bold tracking-wide text-blue-70 sm:text-2xl">PARIVAHAN SEWA</span><span className="hidden text-[0.62rem] tracking-[0.16em] text-ink-3 sm:block">SERVICES AROUND YOUR SITUATION</span></Link></div></header>
+    <header className="border-b border-line bg-surface"><div className="page-wrap grid min-h-[88px] grid-cols-[1fr_auto_1fr] items-center gap-3 py-3">
+      <div className="min-w-0 leading-tight">
+        <p className="font-devanagari text-[0.66rem] font-semibold text-blue-80 sm:text-sm">सड़क परिवहन और राजमार्ग मंत्रालय</p>
+        <p className="mt-1 max-w-[24rem] text-[0.62rem] font-semibold text-blue-90 sm:text-sm">Ministry of Road Transport and Highways</p>
+        <p className="hidden text-xs text-ink-3 lg:block">Citizen service design prototype</p>
+      </div>
+      <Link href="/" className="group grid place-items-center text-center no-underline" aria-label="Civic Portal home">
+        <span className="grid size-[58px] place-items-center rounded-lg border border-blue-10 bg-blue-05 px-1 text-[0.52rem] font-bold leading-tight text-blue-80 shadow-1 group-hover:border-blue-60" aria-hidden="true">CIVIC<br />PORTAL</span>
+      </Link>
+      <Link href="/" className="min-w-0 text-right no-underline" translate="no">
+        <span className="block text-sm font-bold tracking-wide text-blue-70 sm:text-2xl">PARIVAHAN SEWA</span>
+        <span className="hidden text-[0.62rem] font-semibold tracking-[0.14em] text-ink-3 sm:block">SERVICES AROUND YOUR SITUATION</span>
+      </Link>
+    </div></header>
     <nav className="sticky top-0 z-50 bg-blue-70 text-white shadow-1" aria-label="Primary navigation"><div className="page-wrap relative flex min-h-[54px] items-center gap-1">
       <Link href="/services" className="nav-link flex">All Services</Link>
       <button className="nav-link hidden lg:flex" aria-expanded={mega === "licence"} onClick={() => setMega(mega === "licence" ? null : "licence")}>Licence Services<ChevronDown className="size-4" aria-hidden="true" /></button>
@@ -104,28 +117,43 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </div>}
     </div>{mobileOpen && <div className="border-t border-white/20 bg-blue-80 px-4 pb-5 md:hidden"><div className="grid gap-1 pt-3">{[...licenceLinks, ...vehicleLinks, ["Review Challans", "/challans"], ["What Is Mocked", "/about/mocked"]].map(([label, href]) => <Link key={href} href={href} onClick={() => setMobileOpen(false)} className="min-h-[46px] rounded-sm px-3 py-3 font-medium text-white hover:bg-white/10">{label}</Link>)}</div></div>}</nav>
     <main id="main-content" tabIndex={-1}>{children}</main>
-    <footer className="mt-16 bg-blue-90 pb-24 pt-12 text-blue-10"><div className="page-wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-5"><FooterColumn title="Licence" items={licenceLinks} /><FooterColumn title="Vehicle" items={vehicleLinks} /><FooterColumn title="Challans" items={[["Review Inbox", "/challans"], ["Pay Online", "/challans/CH-DEMO-104/pay"], ["Contest Online", "/challans/CH-DEMO-104/contest"]]} /><FooterColumn title="Support" items={[["Ask Saathi", "/assist"], ["Golden Hour", "/sos"], ["Track Applications", "/account/applications"], ["Contact and Grievance", "/contact"]]} /><FooterColumn title="Prototype" items={[["What Is Mocked", "/about/mocked"], ["All Services", "/services"], ["Sign In", "/login"]]} /></div><div className="page-wrap mt-10 border-t border-white/20 pt-8">
-      <p className="text-[0.68rem] font-bold uppercase tracking-[.1em] text-blue-10/80">Related official portals</p>
-      <ul className="mt-4 flex flex-wrap gap-3">
-        {emblemSlots.map((slot) => <li key={slot.label}>
-          <a href={slot.href} target="_blank" rel="noreferrer noopener" className="flex min-h-[64px] items-center gap-3 rounded border border-white/25 bg-white/5 px-4 text-white no-underline hover:bg-white/10">
-            {/* Placeholder plate. Drop the official artwork in at public/emblems/ and swap this
-                for an <Image>; nothing here reproduces a government emblem. */}
-            <span className="grid size-10 shrink-0 place-items-center rounded-sm border border-dashed border-white/40 text-[0.5rem] font-bold uppercase leading-tight text-white/70" aria-hidden="true">Logo</span>
-            <span>
-              <span className="block text-sm font-semibold">{slot.label}</span>
-              <span className="block text-xs text-blue-10">{slot.detail}</span>
-            </span>
-          </a>
-        </li>)}
-      </ul>
-      <p className="mt-6 border-t border-white/20 pt-5 text-xs leading-relaxed text-blue-10">This independent prototype does not connect to Sarathi, Vahan, eChallan, DigiLocker, Aadhaar, 112, an insurer, a payment gateway, or any live government system. No government emblem, seal, or official logo is reproduced anywhere on this site.</p>
-    </div></footer>
+    <footer className="mt-16 bg-blue-90 pb-24 pt-12 text-blue-10">
+      <div className="page-wrap grid gap-10 lg:grid-cols-[1.15fr_1.85fr]">
+        <div>
+          <div className="flex items-center gap-4">
+            <span className="grid size-16 shrink-0 place-items-center rounded-lg border border-white/25 bg-white/5 text-center text-[0.55rem] font-bold leading-tight text-white" aria-hidden="true">CIVIC<br />PORTAL</span>
+            <div><p className="text-2xl font-bold tracking-wide text-white">PARIVAHAN SEWA</p><p className="font-devanagari mt-1 text-sm text-blue-10">नागरिक परिवहन सेवाएं</p></div>
+          </div>
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-blue-10">Road transport services organised around the citizen’s situation, with the responsible system and state rules kept visible.</p>
+          <Link href="/about/mocked" className="mt-5 inline-flex min-h-[46px] items-center rounded-sm border border-white/30 px-4 font-semibold text-white no-underline hover:bg-white/10">Read what is mocked</Link>
+        </div>
+        <div className="grid gap-8 sm:grid-cols-3">
+          <FooterColumn title="Citizen services" items={[["All Services", "/services"], ["Licence and Sarathi", "/licence"], ["Vehicle and Vahan", "/vehicle"], ["Review Challans", "/challans"]]} />
+          <FooterColumn title="Help and safety" items={[["Ask Saathi", "/assist"], ["Golden Hour", "/sos"], ["Track Applications", "/account/applications"], ["Contact and Grievance", "/contact"]]} />
+          <FooterColumn title="Account and trust" items={[["My Account", "/account"], ["Sign In", "/login"], ["What Is Mocked", "/about/mocked"], ["Accessibility", "/about/mocked#accessibility"]]} />
+        </div>
+      </div>
+      <div className="page-wrap mt-10 border-t border-white/20 pt-8">
+        <p className="text-sm font-semibold text-white">Related official portals</p>
+        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {emblemSlots.map((slot) => <li key={slot.label}>
+            <a href={slot.href} target="_blank" rel="noreferrer noopener" aria-label={`${slot.label}, opens official site`} className="grid min-h-[76px] place-items-center rounded border border-white/20 bg-white/5 px-3 text-center text-white no-underline transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-white/10 motion-reduce:transform-none">
+              {/* Text plates reserve stable dimensions for official logo assets the team may add later. */}
+              <span className="text-[0.7rem] font-bold tracking-[0.08em] text-white">{slot.mark}</span>
+            </a>
+          </li>)}
+        </ul>
+        <div className="mt-7 grid gap-4 border-t border-white/20 pt-5 text-xs leading-relaxed text-blue-10 md:grid-cols-[1fr_auto] md:items-end">
+          <p className="max-w-4xl">This independent prototype does not connect to Sarathi, Vahan, eChallan, DigiLocker, Aadhaar, 112, an insurer, a payment gateway, or any live government system. No government emblem, seal, or official logo is reproduced.</p>
+          <p className="font-semibold text-white">Built for Build What Moves India</p>
+        </div>
+      </div>
+    </footer>
     <nav className="fixed inset-x-0 bottom-0 z-[90] grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-3 md:hidden" aria-label="Mobile navigation"><MobileLink href="/" label="Home" icon={Home} active={pathname === "/"} /><MobileLink href="/services" label="Services" icon={FileText} active={pathname === "/services"} /><button className="flex min-h-[62px] flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold text-saffron" onClick={() => window.dispatchEvent(new CustomEvent("parivahan:assist"))}><Sparkles className="size-5" strokeWidth={1.75} aria-hidden="true" />Saathi</button><MobileLink href="/sos" label="SOS" icon={HeartPulse} active={pathname === "/sos"} /><MobileLink href="/account" label="Account" icon={CircleUserRound} active={pathname.startsWith("/account")} /></nav>
     <AssistDialog />
     <SathiLauncher />
   </>;
 }
 
-function FooterColumn({ title, items }: { title: string; items: string[][] }) { return <div><p className="font-bold text-white">{title}</p><ul className="mt-3 space-y-2 text-sm">{items.map(([label, href]) => <li key={href}><Link href={href} className="text-blue-10 hover:text-white">{label}</Link></li>)}</ul></div>; }
+function FooterColumn({ title, items }: { title: string; items: string[][] }) { return <div><p className="font-semibold text-white">{title}</p><ul className="mt-3 space-y-1 text-sm">{items.map(([label, href]) => <li key={href}><Link href={href} className="inline-flex min-h-[40px] items-center text-blue-10 hover:text-white">{label}</Link></li>)}</ul></div>; }
 function MobileLink({ href, label, icon: Icon, active }: { href: string; label: string; icon: typeof Home; active: boolean }) { return <Link href={href} aria-current={active ? "page" : undefined} className={cn("flex min-h-[62px] flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold no-underline", active ? "text-blue-70" : "text-ink-3")}><Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />{label}</Link>; }

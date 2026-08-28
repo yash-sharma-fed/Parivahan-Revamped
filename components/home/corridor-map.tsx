@@ -1,140 +1,88 @@
 "use client";
 
+import { Mercator } from "@visx/geo";
+import type { Feature, FeatureCollection, MultiPolygon } from "geojson";
 import Image from "next/image";
-import { CalendarDays, MapPin, Route } from "lucide-react";
-import { useMemo, useState } from "react";
-import { useLocale } from "@/components/locale/locale-provider";
-import { cities, cityById, corridors, corridorsForState, type Corridor } from "@/lib/highways";
+import { ExternalLink, MapPin, Route } from "lucide-react";
+import { useState } from "react";
+import indiaOutlineData from "@/data/india-outline.json";
+import { cities, cityById, corridors, type Corridor } from "@/lib/highways";
 import { cn } from "@/lib/utils/cn";
 
-const PALETTE = ["#7FD8A8", "#FFCB70", "#8FC0F0", "#F09A8C", "#C9A7F0", "#7FD8D8"];
+const WIDTH = 420;
+const HEIGHT = 500;
+const INDIA = (indiaOutlineData as FeatureCollection<MultiPolygon>).features[0] as Feature<MultiPolygon>;
+const PALETTE = ["#74D0A2", "#FFC76A", "#7AB7ED", "#F18C7E", "#C4A2EA", "#66C9CC"];
 
-function pathFor(corridor: Corridor) {
+function routePath(corridor: Corridor, projection: (point: [number, number]) => [number, number] | null) {
   return corridor.path
     .map((id) => cityById(id))
     .filter((city): city is NonNullable<typeof city> => Boolean(city))
-    .map((city, index) => `${index === 0 ? "M" : "L"}${city.x} ${city.y}`)
+    .map((city) => projection([city.longitude, city.latitude]))
+    .filter((point): point is [number, number] => Boolean(point))
+    .map((point, index) => `${index === 0 ? "M" : "L"}${point[0].toFixed(1)} ${point[1].toFixed(1)}`)
     .join(" ");
 }
 
-/**
- * Schematic corridor network. Cities sit on a stylised grid and highways are drawn as
- * polylines between them, so the picture reads as the country without drawing a single
- * border. Selecting a corridor reveals its detail and photograph.
- *
- * The whole thing is inline SVG plus one image loaded only for the selected corridor, so it
- * costs a few kilobytes rather than a geographic dataset.
- */
 export function CorridorMap() {
-  const { region } = useLocale();
-  const [selectedId, setSelectedId] = useState<string>(corridors[0]!.id);
-  const [scope, setScope] = useState<"all" | "state">("all");
+  const [selectedId, setSelectedId] = useState<string>("nh44");
+  const selected = corridors.find((corridor) => corridor.id === selectedId) ?? corridors[0]!;
+  const selectedCities = cities.filter((city) => selected.path.includes(city.id));
 
-  const inState = useMemo(() => corridorsForState(region.code), [region.code]);
-  const visible = scope === "state" && inState.length > 0 ? inState : corridors;
-  const selected = visible.find((corridor) => corridor.id === selectedId) ?? visible[0]!;
-
-  const shownCities = useMemo(() => {
-    const ids = new Set(visible.flatMap((corridor) => corridor.path));
-    return cities.filter((city) => ids.has(city.id));
-  }, [visible]);
-
-  return <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-    <div className="rounded-lg border border-white/20 bg-white/5 p-4">
-      <div className="mb-3 flex flex-wrap gap-2">
-        <button
-          onClick={() => setScope("all")}
-          aria-pressed={scope === "all"}
-          className={cn("min-h-[42px] rounded-full px-4 text-sm font-semibold", scope === "all" ? "bg-white text-blue-80" : "border border-white/40 text-white hover:bg-white/10")}
-        >All India</button>
-        <button
-          onClick={() => setScope("state")}
-          aria-pressed={scope === "state"}
-          disabled={inState.length === 0}
-          className={cn("min-h-[42px] rounded-full px-4 text-sm font-semibold disabled:opacity-40", scope === "state" ? "bg-white text-blue-80" : "border border-white/40 text-white hover:bg-white/10")}
-        >
-          {region.name}{inState.length > 0 ? ` · ${inState.length}` : " · none encoded"}
-        </button>
+  return <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(22rem,.9fr)]">
+    <div className="rounded-lg border border-white/20 bg-[#082F5D]/90 p-4 sm:p-5">
+      <div className="mb-3">
+        <p className="text-sm font-semibold text-white">All India, {corridors.length} national highways</p>
+        <p className="mt-1 text-xs text-blue-10">Select a route to trace its national corridor.</p>
       </div>
 
-      <svg viewBox="-6 -4 112 140" className="block w-full" role="img" aria-label={`Schematic network of ${visible.length} major road corridors. Not a geographic map.`}>
-        {visible.map((corridor, index) => {
-          const active = corridor.id === selected.id;
-          return <path
-            key={corridor.id}
-            d={pathFor(corridor)}
-            fill="none"
-            stroke={PALETTE[index % PALETTE.length]}
-            strokeWidth={active ? 2.2 : 1.1}
-            strokeOpacity={active ? 1 : 0.4}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />;
-        })}
-
-        {shownCities.map((city) => {
-          const onRoute = selected.path.includes(city.id);
-          return <g key={city.id}>
-            <circle cx={city.x} cy={city.y} r={onRoute ? 1.9 : 1.2} fill={onRoute ? "#FFFFFF" : "#8FA3BE"} />
-            {onRoute && <text x={city.x + 3} y={city.y + 1.2} fontSize="3.1" fill="#E8F1FC" fontWeight="600">{city.name}</text>}
-          </g>;
-        })}
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="mx-auto block w-full max-w-[31rem]" role="img" aria-label={`Official Survey of India outline showing ${corridors.length} selectable national highway corridors. ${selected.code} is selected.`}>
+        <Mercator data={[INDIA]} fitExtent={[[[18, 18], [WIDTH - 18, HEIGHT - 18]], INDIA]}>
+          {({ features, projection }) => <>
+            {features.map(({ path }, index) => <path key={index} d={path ?? ""} fill="#0C3C70" stroke="#8FC0F0" strokeWidth="1.4" />)}
+            {corridors.map((corridor) => {
+              const active = corridor.id === selected.id;
+              const color = PALETTE[corridors.findIndex((item) => item.id === corridor.id) % PALETTE.length];
+              const d = routePath(corridor, projection);
+              return <g key={corridor.id}>
+                <path d={d} fill="none" stroke="#062A54" strokeWidth={active ? 8 : 5} strokeOpacity=".9" strokeLinecap="round" strokeLinejoin="round" />
+                <path d={d} fill="none" stroke={color} strokeWidth={active ? 4.5 : 2.25} strokeOpacity={active ? 1 : .58} strokeLinecap="round" strokeLinejoin="round" />
+              </g>;
+            })}
+            {selectedCities.map((city) => {
+              const point = projection([city.longitude, city.latitude]);
+              if (!point) return null;
+              return <g key={city.id}>
+                <circle cx={point[0]} cy={point[1]} r="4.2" fill="#FFFFFF" stroke="#062A54" strokeWidth="2" />
+                <text x={point[0] + 7} y={point[1] + 3.5} fontSize="10" fill="#FFFFFF" fontWeight="600" paintOrder="stroke" stroke="#062A54" strokeWidth="3">{city.name}</text>
+              </g>;
+            })}
+          </>}
+        </Mercator>
       </svg>
-
-      <p className="mt-2 text-center text-[0.65rem] text-blue-10/70">
-        Schematic network, not a survey map. City positions are stylised and no boundary is depicted.
+      <p className="mt-2 text-center text-[0.68rem] text-blue-10/75">
+        India boundary from the <a href="https://surveyofindia.gov.in/pages/outline-maps-of-india" target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-white underline">Survey of India 1:16m official vector<ExternalLink className="size-3" aria-hidden="true" /></a>. Route lines use city centroids and are not navigation guidance.
       </p>
     </div>
 
-    <div>
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Choose a corridor">
-        {visible.map((corridor, index) => <button
-          key={corridor.id}
-          role="tab"
-          aria-selected={corridor.id === selected.id}
-          onClick={() => setSelectedId(corridor.id)}
-          className={cn(
-            "inline-flex min-h-[42px] items-center gap-2 rounded-full border px-3.5 text-sm font-semibold",
-            corridor.id === selected.id ? "border-white bg-white text-blue-80" : "border-white/35 text-white hover:bg-white/10",
-          )}
-        >
-          <span className="size-2.5 rounded-full" style={{ background: PALETTE[index % PALETTE.length] }} aria-hidden="true" />
-          {corridor.code}
+    <div className="flex min-w-0 flex-col">
+      <p className="text-sm font-semibold text-white">Choose a national highway</p>
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2" aria-label="National highways">
+        {corridors.map((corridor) => <button key={corridor.id} aria-pressed={corridor.id === selected.id} onClick={() => setSelectedId(corridor.id)} className={cn("flex min-h-[52px] items-center justify-between rounded-sm border px-3 text-left text-sm font-semibold", corridor.id === selected.id ? "border-white bg-white text-blue-80" : "border-white/30 bg-white/5 text-white hover:bg-white/10")}>
+          <span>{corridor.code}</span><span className="mono text-[0.68rem] opacity-75">{corridor.lengthKm.toLocaleString("en-IN")} km</span>
         </button>)}
       </div>
 
-      <article className="mt-4 overflow-hidden rounded-lg border border-white/20 bg-white/5">
-        <div className="relative aspect-[16/9]">
-          <Image
-            key={selected.image}
-            src={selected.image}
-            alt={selected.imageAlt}
-            fill
-            loading="lazy"
-            sizes="(max-width: 1024px) 100vw, 40vw"
-            className="object-cover"
-          />
-          <span className="absolute left-3 top-3 rounded bg-blue-90/85 px-2 py-1 text-[0.58rem] font-bold uppercase tracking-wider text-white">Illustration</span>
+      <article className="mt-4 grid min-h-[176px] overflow-hidden rounded-lg border border-white/20 bg-white/5 sm:grid-cols-[9.5rem_1fr]">
+        <div className="relative min-h-[150px]">
+          <Image key={selected.image} src={selected.image} alt={selected.imageAlt} fill loading="lazy" sizes="(max-width: 640px) 100vw, 152px" className="object-cover" />
         </div>
         <div className="p-5">
-          <p className="text-[0.66rem] font-bold uppercase tracking-[.09em] text-blue-10">{selected.code}</p>
-          <h3 className="mt-1 text-2xl font-bold">{selected.name}</h3>
-          <p className="mono mt-2 text-lg font-bold">{selected.lengthKm.toLocaleString("en-IN")} km</p>
-          <dl className="mt-4 grid gap-x-5 gap-y-2 text-sm sm:grid-cols-2">
-            <div className="flex gap-2">
-              <dt className="sr-only">Route</dt>
-              <dd className="flex gap-2 text-blue-10"><MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{selected.from} to {selected.to}</dd>
-            </div>
-            {selected.opened && <div className="flex gap-2">
-              <dt className="sr-only">Opened</dt>
-              <dd className="flex gap-2 text-blue-10"><CalendarDays className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{selected.opened}</dd>
-            </div>}
-            <div className="flex gap-2 sm:col-span-2">
-              <dt className="sr-only">States</dt>
-              <dd className="flex gap-2 text-blue-10"><Route className="mt-0.5 size-4 shrink-0" aria-hidden="true" />Passes through {selected.states.length} states and union territories</dd>
-            </div>
-          </dl>
-          <p className="mt-4 text-sm leading-relaxed text-blue-10">{selected.note}</p>
+          <p className="text-xs font-semibold text-blue-10">{selected.code}, {selected.lengthKm.toLocaleString("en-IN")} km</p>
+          <h3 className="mt-1 text-xl font-semibold text-white">{selected.name}</h3>
+          <p className="mt-2 flex gap-2 text-sm text-blue-10"><MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{selected.from} to {selected.to}</p>
+          <p className="mt-2 flex gap-2 text-sm text-blue-10"><Route className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{selected.states.length} states and union territories</p>
+          <p className="mt-3 text-sm leading-relaxed text-blue-10">{selected.note}</p>
         </div>
       </article>
     </div>

@@ -1,7 +1,7 @@
 import { AssistResultSchema, fallbackAssist } from "@/lib/assist/fallback";
 import { z } from "zod";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 const RequestSchema = z.object({ query: z.string().trim().min(2).max(500) });
 const encoder = new TextEncoder();
 
