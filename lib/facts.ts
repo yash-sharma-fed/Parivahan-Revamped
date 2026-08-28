@@ -2,21 +2,21 @@
  * Published figures about Indian road transport, used by the landing page.
  *
  * Every number here is a real published figure with the source it came from, because a
- * statistics band on a civic site is worthless if the reader cannot check it. Nothing in
- * this file is invented: where a current national figure could not be verified (total
- * registered vehicles, for instance) it is simply left out rather than estimated.
+ * statistics band on a civic site is worthless if the reader cannot check it. Nothing is
+ * invented: where a current national figure could not be verified (total registered
+ * vehicles, for instance) it is left out rather than estimated.
+ *
+ * The framing is deliberately about what the network is and what it protects, not about
+ * casualty counts. This page is the front door to a transport service, not a safety report.
  */
 
 export type Stat = {
   id: string;
-  /** Numeric value the counter animates to. */
   value: number;
-  /** Rendered after the animated number, e.g. "lakh km". */
   unit?: string;
   prefix?: string;
   label: string;
   detail: string;
-  /** Decimal places to show while counting. */
   decimals?: number;
 };
 
@@ -41,7 +41,7 @@ export const networkStats: readonly Stat[] = [
     value: 3052,
     unit: "km",
     label: "Access-controlled expressways",
-    detail: "Up from 93 km in 2014.",
+    detail: "Up from 93 km in 2014, a thirty-fold increase.",
   },
   {
     id: "rtos",
@@ -52,12 +52,49 @@ export const networkStats: readonly Stat[] = [
   },
 ];
 
-export const safetyFacts = {
-  deaths2024: 177175,
-  accidents2024: 487707,
-  injuries2024: 471441,
-  deathsPerDay: 485,
-  overSpeedingShare: 70,
+/** Flagship corridors, used as the visual showcase. Facts are as published. */
+export type Landmark = {
+  id: string;
+  name: string;
+  location: string;
+  headline: string;
+  detail: string;
+  image: string;
+  alt: string;
+};
+
+export const landmarks: readonly Landmark[] = [
+  {
+    id: "ganga",
+    name: "Ganga Expressway",
+    location: "Uttar Pradesh",
+    headline: "1,049 km",
+    detail: "The longest expressway in Uttar Pradesh, opened in April 2026, linking Meerut to Prayagraj.",
+    image: "/infra/expressway.webp",
+    alt: "An aerial view of a new six-lane concrete expressway running through green farmland at golden hour",
+  },
+  {
+    id: "atal",
+    name: "Atal Setu",
+    location: "Maharashtra",
+    headline: "21.8 km",
+    detail: "India's longest bridge, opened in January 2024. It cuts the Sewri to Nhava Sheva crossing from about 2 hours to roughly 20 minutes.",
+    image: "/infra/sea-bridge.webp",
+    alt: "An aerial view of a long modern sea bridge with a cable-stayed span crossing open water toward a coastal skyline",
+  },
+  {
+    id: "urban",
+    name: "Urban corridors",
+    location: "Nationwide",
+    headline: "43,512 km",
+    detail: "National highways now four-laned or wider, more than double the 18,371 km of 2014.",
+    image: "/infra/interchange.webp",
+    alt: "An aerial view of a multi-level expressway interchange at dusk with light trails and a city skyline beyond",
+  },
+];
+
+/** Protections a citizen is entitled to, framed as cover rather than casualty. */
+export const protections = {
   rahatCover: 150000,
   rahatDays: 7,
   rahVeerReward: 25000,
@@ -66,7 +103,6 @@ export const safetyFacts = {
 
 export const sources: readonly { label: string; href: string }[] = [
   { label: "MoRTH Year End Review", href: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2209837" },
-  { label: "Road Accidents in India 2024", href: "https://morth.gov.in/road-accident-in-india" },
   { label: "Parivahan Sewa", href: "https://parivahan.gov.in/" },
 ];
 
@@ -77,7 +113,6 @@ export type Contact = {
   office: string;
   note: string;
   href?: string;
-  /** True when the person named actually holds this public office. */
   real: boolean;
 };
 

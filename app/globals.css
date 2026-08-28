@@ -8,6 +8,9 @@
   --green:#0F7A4D; --green-10:#E7F5EF; --red:#C0392B; --red-10:#FBECEA;
   --amber:#845209; --amber-10:#FDF6E3; --ink:#1A202C; --ink-2:#4A5568; --ink-3:#5F6B7A;
   --line:#DEE4ED; --line-2:#EDF1F6; --bg:#F4F7FB; --surface:#FFFFFF;
+  /* Two-tone focus ring: the dark ring reads on light surfaces, the white halo
+     reads on dark ones, so one rule works everywhere without relying on orange. */
+  --focus:#0A2B5C; --focus-halo:#FFFFFF;
   --r-s:8px; --r:12px; --r-l:18px;
   --sh-1:0 1px 2px rgba(16,32,64,.06); --sh-2:0 4px 14px rgba(16,32,64,.08); --sh-3:0 16px 40px rgba(16,32,64,.16);
   --fs:1;
@@ -22,7 +25,8 @@ a { color:var(--blue-70); text-underline-offset:3px; }
 a:hover { text-decoration:underline; }
 button,input,select,textarea { font:inherit; }
 button,a { touch-action:manipulation; }
-:focus-visible { outline:3px solid var(--saffron); outline-offset:2px; }
+:focus-visible { outline:3px solid var(--focus); outline-offset:2px; box-shadow:0 0 0 2px var(--focus-halo); }
+.field:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { box-shadow:0 0 0 2px var(--focus-halo); }
 h1,h2,h3,h4 { scroll-margin-top:84px; letter-spacing:-.01em; line-height:1.2; }
 .page-wrap { width:min(100% - 2rem,1240px); margin-inline:auto; }
 .skip-link { position:fixed; left:.75rem; top:-5rem; z-index:999; border-radius:var(--r-s); background:var(--blue-90); padding:.75rem 1rem; color:white; }

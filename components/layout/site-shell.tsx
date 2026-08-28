@@ -8,7 +8,7 @@ import { AccessibilityControls } from "./accessibility-controls";
 import { AccountMenu } from "./account-menu";
 import { RegionTrigger } from "@/components/locale/region-trigger";
 import { AssistDialog } from "@/components/assist/assist-dialog";
-import { AssistTrigger } from "@/components/assist/assist-trigger";
+import { SathiLauncher } from "@/components/assist/sathi-launcher";
 import { buttonVariants } from "@/components/ui/button";
 import { ModeTag } from "@/components/ui/mode-tag";
 import type { DeliveryMode } from "@/lib/services";
@@ -16,6 +16,13 @@ import { cn } from "@/lib/utils/cn";
 
 const licenceLinks = [["Learner’s Licence", "/licence/learner"], ["Driving Licence", "/licence/driving"], ["Renew a Licence", "/licence"], ["Track an Application", "/account/applications"]];
 const vehicleLinks = [["Check a Vehicle", "/vehicle/lookup"], ["Transfer Ownership", "/vehicle/transfer"], ["Book a PUC Check", "/vehicle/puc"], ["Vehicle Documents", "/account"]];
+
+const emblemSlots = [
+  { label: "Ministry of Road Transport and Highways", detail: "morth.gov.in", href: "https://morth.gov.in/" },
+  { label: "Parivahan Sewa", detail: "Vahan and Sarathi", href: "https://parivahan.gov.in/" },
+  { label: "DigiLocker", detail: "digilocker.gov.in", href: "https://www.digilocker.gov.in/" },
+  { label: "National Highways Authority of India", detail: "nhai.gov.in", href: "https://nhai.gov.in/" },
+];
 
 type MegaItem = { label: string; href: string; icon: typeof Home; hint: string; mode: DeliveryMode };
 const megaMenus: Record<"licence" | "vehicle", { eyebrow: string; items: MegaItem[] }> = {
@@ -53,7 +60,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <button className="nav-link hidden lg:flex" aria-expanded={mega === "licence"} onClick={() => setMega(mega === "licence" ? null : "licence")}>Licence Services<ChevronDown className="size-4" aria-hidden="true" /></button>
       <button className="nav-link hidden lg:flex" aria-expanded={mega === "vehicle"} onClick={() => setMega(mega === "vehicle" ? null : "vehicle")}>Vehicle Services<ChevronDown className="size-4" aria-hidden="true" /></button>
       <Link href="/challans" className="nav-link hidden md:flex">Challans</Link>
-      <div className="ml-auto hidden items-center gap-2 md:flex"><Link href="/sos" className={buttonVariants({ variant: "inverse", size: "sm" })}><HeartPulse className="size-4" strokeWidth={1.75} aria-hidden="true" />Golden Hour</Link><AssistTrigger size="sm" /><AccountMenu /></div>
+      <div className="ml-auto hidden items-center gap-2 md:flex"><Link href="/sos" className={buttonVariants({ variant: "inverse", size: "sm" })}><HeartPulse className="size-4" strokeWidth={1.75} aria-hidden="true" />Golden Hour</Link><AccountMenu /></div>
       <button className="ml-auto grid size-12 place-items-center rounded-sm hover:bg-white/15 md:hidden" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} onClick={() => setMobileOpen((value) => !value)}>{mobileOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}</button>
       {mega && <div className="absolute inset-x-0 top-full hidden border-b-4 border-blue-70 bg-surface text-ink shadow-3 lg:block" onMouseLeave={() => setMega(null)}>
         <div className="grid grid-cols-[1.6fr_1fr] gap-8 px-6 py-6">
@@ -97,9 +104,26 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </div>}
     </div>{mobileOpen && <div className="border-t border-white/20 bg-blue-80 px-4 pb-5 md:hidden"><div className="grid gap-1 pt-3">{[...licenceLinks, ...vehicleLinks, ["Review Challans", "/challans"], ["What Is Mocked", "/about/mocked"]].map(([label, href]) => <Link key={href} href={href} onClick={() => setMobileOpen(false)} className="min-h-[46px] rounded-sm px-3 py-3 font-medium text-white hover:bg-white/10">{label}</Link>)}</div></div>}</nav>
     <main id="main-content" tabIndex={-1}>{children}</main>
-    <footer className="mt-16 bg-blue-90 pb-24 pt-12 text-blue-10"><div className="page-wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-5"><FooterColumn title="Licence" items={licenceLinks} /><FooterColumn title="Vehicle" items={vehicleLinks} /><FooterColumn title="Challans" items={[["Review Inbox", "/challans"], ["Pay Online", "/challans/CH-DEMO-104/pay"], ["Contest Online", "/challans/CH-DEMO-104/contest"]]} /><FooterColumn title="Support" items={[["Assisted Mode", "/assist"], ["Golden Hour", "/sos"], ["Track Applications", "/account/applications"]]} /><FooterColumn title="Prototype" items={[["What Is Mocked", "/about/mocked"], ["All Services", "/services"], ["Sign In", "/login"]]} /></div><div className="page-wrap mt-10 border-t border-white/20 pt-5 text-xs leading-relaxed text-blue-10">This independent prototype does not connect to Sarathi, Vahan, eChallan, DigiLocker, Aadhaar, 112, an insurer, a payment gateway, or any live government system.</div></footer>
-    <nav className="fixed inset-x-0 bottom-0 z-[90] grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-3 md:hidden" aria-label="Mobile navigation"><MobileLink href="/" label="Home" icon={Home} active={pathname === "/"} /><MobileLink href="/services" label="Services" icon={FileText} active={pathname === "/services"} /><button className="flex min-h-[62px] flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold text-saffron" onClick={() => window.dispatchEvent(new CustomEvent("parivahan:assist"))}><Sparkles className="size-5" strokeWidth={1.75} aria-hidden="true" />Assist</button><MobileLink href="/sos" label="SOS" icon={HeartPulse} active={pathname === "/sos"} /><MobileLink href="/account" label="Account" icon={CircleUserRound} active={pathname.startsWith("/account")} /></nav>
+    <footer className="mt-16 bg-blue-90 pb-24 pt-12 text-blue-10"><div className="page-wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-5"><FooterColumn title="Licence" items={licenceLinks} /><FooterColumn title="Vehicle" items={vehicleLinks} /><FooterColumn title="Challans" items={[["Review Inbox", "/challans"], ["Pay Online", "/challans/CH-DEMO-104/pay"], ["Contest Online", "/challans/CH-DEMO-104/contest"]]} /><FooterColumn title="Support" items={[["Assisted Mode", "/assist"], ["Golden Hour", "/sos"], ["Track Applications", "/account/applications"]]} /><FooterColumn title="Prototype" items={[["What Is Mocked", "/about/mocked"], ["All Services", "/services"], ["Sign In", "/login"]]} /></div><div className="page-wrap mt-10 border-t border-white/20 pt-8">
+      <p className="text-[0.68rem] font-bold uppercase tracking-[.1em] text-blue-10/80">Related official portals</p>
+      <ul className="mt-4 flex flex-wrap gap-3">
+        {emblemSlots.map((slot) => <li key={slot.label}>
+          <a href={slot.href} target="_blank" rel="noreferrer noopener" className="flex min-h-[64px] items-center gap-3 rounded border border-white/25 bg-white/5 px-4 text-white no-underline hover:bg-white/10">
+            {/* Placeholder plate. Drop the official artwork in at public/emblems/ and swap this
+                for an <Image>; nothing here reproduces a government emblem. */}
+            <span className="grid size-10 shrink-0 place-items-center rounded-sm border border-dashed border-white/40 text-[0.5rem] font-bold uppercase leading-tight text-white/70" aria-hidden="true">Logo</span>
+            <span>
+              <span className="block text-sm font-semibold">{slot.label}</span>
+              <span className="block text-xs text-blue-10">{slot.detail}</span>
+            </span>
+          </a>
+        </li>)}
+      </ul>
+      <p className="mt-6 border-t border-white/20 pt-5 text-xs leading-relaxed text-blue-10">This independent prototype does not connect to Sarathi, Vahan, eChallan, DigiLocker, Aadhaar, 112, an insurer, a payment gateway, or any live government system. No government emblem, seal, or official logo is reproduced anywhere on this site.</p>
+    </div></footer>
+    <nav className="fixed inset-x-0 bottom-0 z-[90] grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-3 md:hidden" aria-label="Mobile navigation"><MobileLink href="/" label="Home" icon={Home} active={pathname === "/"} /><MobileLink href="/services" label="Services" icon={FileText} active={pathname === "/services"} /><button className="flex min-h-[62px] flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold text-saffron" onClick={() => window.dispatchEvent(new CustomEvent("parivahan:assist"))}><Sparkles className="size-5" strokeWidth={1.75} aria-hidden="true" />Sathi</button><MobileLink href="/sos" label="SOS" icon={HeartPulse} active={pathname === "/sos"} /><MobileLink href="/account" label="Account" icon={CircleUserRound} active={pathname.startsWith("/account")} /></nav>
     <AssistDialog />
+    <SathiLauncher />
   </>;
 }
 
