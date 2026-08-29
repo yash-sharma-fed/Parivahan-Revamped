@@ -15,7 +15,7 @@ export function NationalHero() {
           <MapPin className="size-4" strokeWidth={1.75} aria-hidden="true" />
           Services shown for {locale.region.name}
         </p>
-        <h1 className="mt-5 max-w-[19ch] text-balance text-[clamp(2.1rem,5vw,3.5rem)] font-bold leading-[1.08]">Welcome to Parivahan Sewa</h1>
+        <h1 className="mt-5 max-w-[19ch] text-balance text-[clamp(2.1rem,5vw,3.5rem)] font-semibold leading-[1.08]">Welcome to Parivahan Sewa</h1>
         <p className="mt-4 max-w-xl text-pretty text-base text-blue-10 sm:text-lg">License, vehicle, challan, and emergency services for every state, organised around what you need to do.</p>
         <div className="mt-7"><HeroSearch /></div>
       </div>
