@@ -1,6 +1,22 @@
 import type { Metadata } from "next";
-import { Car, FileCheck2, Gauge } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { ServiceCard } from "@/components/ui/service-card";
-export const metadata:Metadata={title:"Vehicle Services",description:"Check, transfer, and manage a vehicle with state-aware rules."};
-export default function VehiclePage(){return <><PageHeader eyebrow="Vehicle Services" title="Vehicle Tasks Without the Vahan Guesswork" description="Enter a registration number once. The prefix identifies the state and RTO, then the relevant rule pack runs automatically." tone="green"/><div className="page-wrap section-space grid gap-4 md:grid-cols-2 lg:grid-cols-3"><ServiceCard title="Public Vehicle Check" description="View registration, fuel type, insurance, PUC, and finance status without signing in." href="/vehicle/lookup" icon={Car} mode="contactless" fee="Free" duration="Under 1 min"/><ServiceCard title="Transfer Ownership" description="Find challans, finance, and interstate NOC blockers before money changes hands." href="/vehicle/transfer" icon={FileCheck2} mode="faceless" fee="From ₹150" duration="7 to 30 days"/><ServiceCard title="Book a PUC Check" description="Choose an authorised centre and reserve a practical appointment." href="/vehicle/puc" icon={Gauge} mode="visit" fee="From ₹60" duration="20 to 40 min"/></div></>}
+import { ServiceDirectory } from "@/components/services/service-directory";
+
+export const metadata: Metadata = {
+  title: "Vehicle Services",
+  description: "Check a vehicle, update its registration, transfer ownership, and manage vehicle documents.",
+};
+
+export default function VehiclePage() {
+  return <>
+    <PageHeader
+      eyebrow="Vahan"
+      title="Vehicle services"
+      description="Check a vehicle, update its registration, transfer ownership, manage permits, and keep documents in one place."
+      tone="green"
+    />
+    <div className="page-wrap section-space">
+      <ServiceDirectory scope="vehicle" />
+    </div>
+  </>;
+}

@@ -1,7 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { extname, join } from "node:path";
 
 const ignored = new Set([".git", ".next", "node_modules", "playwright-report", "test-results", "coverage"]);
+const textExtensions = new Set(["", ".css", ".html", ".js", ".jsx", ".json", ".md", ".mjs", ".svg", ".ts", ".tsx", ".txt", ".webmanifest", ".xml", ".yaml", ".yml"]);
 const hits = [];
 
 async function walk(directory) {
@@ -9,7 +10,7 @@ async function walk(directory) {
     if (ignored.has(entry.name)) continue;
     const fullPath = join(directory, entry.name);
     if (entry.isDirectory()) await walk(fullPath);
-    else {
+    else if (textExtensions.has(extname(entry.name))) {
       const content = await readFile(fullPath, "utf8").catch(() => "");
       if (content.includes("\u2014")) hits.push(fullPath);
     }

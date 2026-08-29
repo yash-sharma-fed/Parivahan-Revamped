@@ -26,21 +26,22 @@ function matches(service: ServiceItem, needle: string) {
  * citizen is trying to do, filterable by how much of it can be done without a visit, and
  * every entry says plainly whether it is built in this prototype.
  */
-export function ServiceDirectory() {
+export function ServiceDirectory({ scope }: { scope?: ServiceGroup }) {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<ServiceGroup | "all">("all");
   const [mode, setMode] = useState<DeliveryMode | "all">("all");
   const [liveOnly, setLiveOnly] = useState(false);
 
+  const available = useMemo(() => scope ? services.filter((service) => service.group === scope) : services, [scope]);
   const needle = normalise(query);
-  const filtered = useMemo(() => services.filter((service) =>
+  const filtered = useMemo(() => available.filter((service) =>
     matches(service, needle) &&
     (group === "all" || service.group === group) &&
     (mode === "all" || service.mode === mode) &&
     (!liveOnly || service.status === "live"),
-  ), [needle, group, mode, liveOnly]);
+  ), [available, needle, group, mode, liveOnly]);
 
-  const byGroup = GROUPS
+  const byGroup = (scope ? [scope] : GROUPS)
     .map((key) => ({ key, items: filtered.filter((service) => service.group === key) }))
     .filter((section) => section.items.length > 0);
 
@@ -48,7 +49,7 @@ export function ServiceDirectory() {
 
   return <div>
     <div className="rounded-lg border border-line bg-surface p-5 shadow-1">
-      <label htmlFor="service-search" className="text-sm font-semibold">Search every service</label>
+      <label htmlFor="service-search" className="text-sm font-semibold">{scope ? `Search ${groupLabel[scope].toLocaleLowerCase("en-IN")}` : "Search every service"}</label>
       <div className="relative mt-2">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-ink-3" aria-hidden="true" />
         <input
@@ -59,10 +60,10 @@ export function ServiceDirectory() {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-4">
-        <Filter label="Area">
+        {!scope && <Filter label="Area">
           <Chip active={group === "all"} onClick={() => setGroup("all")}>All</Chip>
           {GROUPS.map((key) => <Chip key={key} active={group === key} onClick={() => setGroup(key)}>{groupLabel[key]}</Chip>)}
-        </Filter>
+        </Filter>}
         <Filter label="How it is delivered">
           <Chip active={mode === "all"} onClick={() => setMode("all")}>Any</Chip>
           {MODES.map((key) => <Chip key={key} active={mode === key} onClick={() => setMode(key)}><ModeTag mode={key} /></Chip>)}
@@ -75,7 +76,7 @@ export function ServiceDirectory() {
       </div>
 
       <p className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4 text-sm text-ink-2">
-        <span>Showing <b className="text-ink">{filtered.length}</b> of {services.length} services.</span>
+        <span>Showing <b className="text-ink">{filtered.length}</b> of {available.length} services.</span>
         {active && <button onClick={() => { setQuery(""); setGroup("all"); setMode("all"); setLiveOnly(false); }} className="inline-flex items-center gap-1 font-semibold text-blue-70">
           <X className="size-4" aria-hidden="true" />Clear filters
         </button>}
@@ -124,7 +125,7 @@ export function ServiceDirectory() {
 
     <p className="mt-12 rounded-lg border border-line bg-bg p-5 text-sm text-ink-2">
       <b className="text-ink">Reference</b> entries carry the real fee, delivery mode, and statutory forms, but stop at the
-      explanation. A prototype that pretended to run all {services.length} journeys would be lying about the {services.filter((service) => service.status === "live").length} it
+      explanation. A prototype that pretended to run all {available.length} journeys would be lying about the {available.filter((service) => service.status === "live").length} it
       genuinely does.
       <Link href="/about/mocked" className="ml-1 font-semibold">See exactly what is mocked</Link>.
     </p>

@@ -11,8 +11,13 @@ import { cn } from "@/lib/utils/cn";
 
 const WIDTH = 420;
 const HEIGHT = 500;
+const PUBLISHED_HIGHWAY_TOTAL = 668;
 const INDIA = (indiaOutlineData as FeatureCollection<MultiPolygon>).features[0] as Feature<MultiPolygon>;
 const PALETTE = ["#74D0A2", "#FFC76A", "#7AB7ED", "#F18C7E", "#C4A2EA", "#66C9CC"];
+
+function svgNumber(value: number) {
+  return value.toFixed(2);
+}
 
 function routePath(corridor: Corridor, projection: (point: [number, number]) => [number, number] | null) {
   return corridor.path
@@ -53,8 +58,8 @@ export function CorridorMap() {
               const point = projection([city.longitude, city.latitude]);
               if (!point) return null;
               return <g key={city.id}>
-                <circle cx={point[0]} cy={point[1]} r="4.2" fill="#FFFFFF" stroke="#062A54" strokeWidth="2" />
-                <text x={point[0] + 7} y={point[1] + 3.5} fontSize="10" fill="#FFFFFF" fontWeight="600" paintOrder="stroke" stroke="#062A54" strokeWidth="3">{city.name}</text>
+                <circle cx={svgNumber(point[0])} cy={svgNumber(point[1])} r="4.2" fill="#FFFFFF" stroke="#062A54" strokeWidth="2" />
+                <text x={svgNumber(point[0] + 7)} y={svgNumber(point[1] + 3.5)} fontSize="10" fill="#FFFFFF" fontWeight="600" paintOrder="stroke" stroke="#062A54" strokeWidth="3">{city.name}</text>
               </g>;
             })}
           </>}
@@ -71,6 +76,16 @@ export function CorridorMap() {
         {corridors.map((corridor) => <button key={corridor.id} aria-pressed={corridor.id === selected.id} onClick={() => setSelectedId(corridor.id)} className={cn("flex min-h-[52px] items-center justify-between rounded-sm border px-3 text-left text-sm font-semibold", corridor.id === selected.id ? "border-white bg-white text-blue-80" : "border-white/30 bg-white/5 text-white hover:bg-white/10")}>
           <span>{corridor.code}</span><span className="mono text-[0.68rem] opacity-75">{corridor.lengthKm.toLocaleString("en-IN")} km</span>
         </button>)}
+        <a
+          href="https://morth.nic.in/sites/default/files/AR-MoRTH_Annual%20Report_2023-24_English.pdf"
+          target="_blank"
+          rel="noreferrer noopener"
+          className="flex min-h-[52px] items-center justify-between rounded-sm border border-white/30 bg-white/5 px-3 text-left text-sm font-semibold text-white no-underline hover:bg-white/10"
+          aria-label={`${PUBLISHED_HIGHWAY_TOTAL - corridors.length} more national highways. Open the Ministry annual report.`}
+        >
+          <span>+{PUBLISHED_HIGHWAY_TOTAL - corridors.length} more</span>
+          <span className="mono text-[0.68rem] opacity-75">{PUBLISHED_HIGHWAY_TOTAL} total</span>
+        </a>
       </div>
 
       <article className="mt-4 grid min-h-[176px] overflow-hidden rounded-lg border border-white/20 bg-white/5 sm:grid-cols-[9.5rem_1fr]">

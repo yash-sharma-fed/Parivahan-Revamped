@@ -4,7 +4,17 @@ An independent Build What Moves India prototype that reorganises transport servi
 
 The rules engine owns eligibility, fees, blockers, and lead times. The language assistant only routes requests, explains deterministic verdicts, and drafts text.
 
-The landing page is national. State context is inferred or changed through the state and language control, with complete service data for Delhi and Karnataka and clearly labelled fallback guidance elsewhere. The national-highway visualisation uses the Survey of India 1:16 million official external-boundary vector and traces eleven national corridors locally with `@visx/geo`.
+The landing page is national. A fresh visit starts signed out with Karnataka selected, and the citizen can change state and language from the utility bar. Delhi and Karnataka have complete demonstration data, including state-matched road-corridor cards. Other states receive clearly labelled fallback guidance. The national-highway visualisation uses the Survey of India 1:16 million official external-boundary vector and traces eleven national corridors locally with `@visx/geo`. The final route cell links to the Ministry annual report and identifies the remaining highways from its published total of 668.
+
+The vehicle hub and the Vehicle and registration filter use the same catalogue in `lib/services.ts`. This keeps all 19 Vahan-related cards consistent across both routes.
+
+## State and Data
+
+- Next.js route handlers under `app/api/` validate their inputs and outputs with Zod.
+- Demo progress, selected citizen, payments, and issued documents stay in browser storage. This keeps the prototype usable without an account and prevents synthetic records from being presented as server data.
+- The state choice is saved in browser storage and a first-party cookie so server-rendered pages and client navigation agree.
+- A fresh browser starts signed out in Karnataka. Sign-in and journey state persist only after an explicit citizen action.
+- No live Sarathi, Vahan, eChallan, DigiLocker, Aadhaar, payment, emergency, or insurer system is contacted.
 
 ## Run Locally
 
@@ -22,6 +32,10 @@ npm run test:e2e
 npm run check:no-em-dash
 ```
 
+Current verified production build size for the landing route is 174 kB first-load JavaScript. The complete Playwright screenshot run covers 24 routes at 390px and 1440px.
+
 All people, vehicles, documents, payments, and cases are synthetic. See `/about/mocked` in the running application for the complete disclosure.
 
 The India outline is derived from the free Survey of India vector published for website use. Route paths are generalised city-centroid lines for context, not navigation geometry.
+
+The masthead emblem and related-portal marks are supplied local assets. They link to official sites and do not imply endorsement. The separate app icon was generated for this prototype and combines a compact car with a restrained tricolour windscreen.

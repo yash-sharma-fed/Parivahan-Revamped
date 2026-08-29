@@ -1,9 +1,10 @@
-import { ExternalLink, HeartHandshake, MapPin, PhoneCall, ShieldPlus } from "lucide-react";
+import { ExternalLink, HeartHandshake, PhoneCall, ShieldPlus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Counter } from "./counter";
 import { CorridorMap } from "./corridor-map";
-import { helplines, landmarks, networkStats, protections, sources } from "@/lib/facts";
+import { StateCorridors } from "./state-corridors";
+import { helplines, networkStats, protections, sources } from "@/lib/facts";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 
@@ -43,31 +44,7 @@ export function NetworkStats() {
         </div>)}
       </dl>
 
-      <h3 className="mt-12 text-xl font-bold">Corridors that changed the map</h3>
-      <ul className="mt-4 grid gap-4 md:grid-cols-3">
-        {landmarks.map((item) => <li key={item.id} className="group overflow-hidden rounded-lg border border-white/20 bg-white/5">
-          <div className="relative aspect-[16/10] overflow-hidden">
-            <Image
-              src={item.image}
-              alt={item.alt}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            />
-            <span className="absolute left-3 top-3 rounded bg-blue-90/85 px-2 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-white">
-              Illustration
-            </span>
-          </div>
-          <div className="p-5">
-            <p className="text-2xl font-bold">{item.headline}</p>
-            <p className="mt-1 font-semibold">{item.name}</p>
-            <p className="mt-0.5 flex items-center gap-1 text-xs text-blue-10">
-              <MapPin className="size-3.5 shrink-0" aria-hidden="true" />{item.location}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-blue-10">{item.detail}</p>
-          </div>
-        </li>)}
-      </ul>
+      <div className="mt-12"><StateCorridors /></div>
 
       <h3 className="mt-12 text-xl font-semibold">Trace a national highway</h3>
       <p className="mt-1 max-w-2xl text-sm text-blue-10">Explore eleven major highways across India on the official national outline published by the Survey of India.</p>

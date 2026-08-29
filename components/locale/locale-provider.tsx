@@ -40,6 +40,7 @@ export function LocaleProvider({ children, initialRegion }: { children: React.Re
     if (next.source === "chosen" || next.source === "device") {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ regionCode: next.regionCode, languageCode: next.languageCode }));
     }
+    document.cookie = `parivahan-region=${next.regionCode}; Path=/; Max-Age=2592000; SameSite=Lax`;
     document.documentElement.lang = next.languageCode;
   }, []);
 
