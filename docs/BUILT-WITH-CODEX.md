@@ -53,6 +53,7 @@ The next review asked for simpler vehicle-page language, the complete Vahan serv
 - Set fresh visits to Karnataka and retained a signed-out initial account state. State choice now persists in both browser storage and a first-party cookie.
 - Used Magnific Recraft V4.1 to generate a separate car and tricolour app icon, then derived the 192px, 512px, and Next.js favicon assets from one source image.
 - Extended Playwright coverage for the 19-card vehicle catalogue, fresh defaults, state-aware road projects, contact channels, and the removed hero facts.
+- Added the OpenNext Cloudflare adapter after the first Sites publish built Next.js successfully but rejected the native Node output. This preserves Next.js 15 while producing the worker entrypoint required by Sites.
 
 ### Human Changes
 

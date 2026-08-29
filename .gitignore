@@ -1,5 +1,7 @@
 node_modules
 .next
+.open-next
+.wrangler
 playwright-report
 test-results
 coverage
@@ -7,6 +9,7 @@ coverage
 .env.local
 .DS_Store
 *.tsbuildinfo
+worker-configuration.d.ts
 screenshots/
 .playwright-mcp/
 /*.png
