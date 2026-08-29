@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 
-const ignored = new Set([".git", ".next", ".open-next", ".wrangler", "node_modules", "playwright-report", "test-results", "coverage"]);
+const ignored = new Set([".git", ".next", ".open-next", ".wrangler", "dist", "node_modules", "playwright-report", "test-results", "coverage"]);
 const textExtensions = new Set(["", ".css", ".html", ".js", ".jsx", ".json", ".md", ".mjs", ".svg", ".ts", ".tsx", ".txt", ".webmanifest", ".xml", ".yaml", ".yml"]);
 const hits = [];
 

@@ -34,7 +34,7 @@ npm run check:no-em-dash
 
 Current verified production build size for the landing route is 174 kB first-load JavaScript. The complete Playwright screenshot run covers 24 routes at 390px and 1440px.
 
-`npm run build` runs the standard Next.js 15 compiler and then adapts its output for the Cloudflare runtime through OpenNext. `npm run build:next` is available when only the native Next.js output is needed. The Sites production publish uses the OpenNext worker entrypoint and local static asset bundle.
+`npm run build` runs the standard Next.js 15 compiler, adapts its output for the Cloudflare runtime through OpenNext, and packages the verified worker under `dist/server/index.js` for Sites. `npm run build:next` is available when only the native Next.js output is needed. The Sites production publish uses the same OpenNext worker and local static asset bundle that are exercised in the local Workers preview.
 
 All people, vehicles, documents, payments, and cases are synthetic. See `/about/mocked` in the running application for the complete disclosure.
 
