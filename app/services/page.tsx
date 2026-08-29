@@ -5,7 +5,7 @@ import { liveCount, newCount, services } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "All Transport Services",
-  description: "Every licence, vehicle, compliance, and support service, grouped by what you are trying to do.",
+  description: "Every license, vehicle, compliance, and support service, grouped by what you are trying to do.",
 };
 
 export default function ServicesPage() {

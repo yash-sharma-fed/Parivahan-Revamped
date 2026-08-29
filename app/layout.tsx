@@ -12,13 +12,15 @@ const notoDevanagari = Noto_Sans_Devanagari({ subsets:["devanagari"], variable:"
 const plexMono = IBM_Plex_Mono({ weight:["400","600"], subsets:["latin"], variable:"--font-plex-mono", display:"optional" });
 
 export const metadata: Metadata = {
-  metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://parivahan-revamped.example"),
-  title:{ default:"Parivahan Sewa Revamp", template:"%s | Parivahan Sewa Revamp" },
+  // Social cards resolve absolute URLs against this, so it must be the deployed origin.
+  metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://parivahan-buildwhatmovesindia.vercel.app"),
+  title:{ default:"Parivahan 2.0 | Buildwhatmovesindia Hackathon", template:"%s | Parivahan 2.0" },
   description:"An independent citizen-first revamp of Indian transport services.",
-  applicationName:"Parivahan Sewa Revamp",
+  applicationName:"Parivahan 2.0",
   manifest:"/manifest.webmanifest",
-  openGraph:{ type:"website", title:"Parivahan Sewa Revamp", description:"Transport services organised around what citizens need to do.", images:["/opengraph-image"] },
-  twitter:{ card:"summary_large_image", title:"Parivahan Sewa Revamp", description:"Transport services organised around what citizens need to do.", images:["/opengraph-image"] },
+  // og:image / twitter:image come from app/opengraph-image.png and app/twitter-image.png.
+  openGraph:{ type:"website", siteName:"Parivahan 2.0", title:"Parivahan 2.0", description:"Transport services organised around what citizens actually need to do." },
+  twitter:{ card:"summary_large_image", title:"Parivahan 2.0", description:"Transport services organised around what citizens actually need to do." },
 };
 export const viewport: Viewport = { width:"device-width", initialScale:1, themeColor:"#062A54" };
 

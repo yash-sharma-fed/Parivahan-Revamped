@@ -2,7 +2,7 @@
 
 import { ChevronDown, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
-import { RegionDialog } from "./region-dialog";
+import { RegionDialog, type RegionStage } from "./region-dialog";
 import { useLocale } from "./locale-provider";
 import { cn } from "@/lib/utils/cn";
 
@@ -13,16 +13,21 @@ import { cn } from "@/lib/utils/cn";
 export function RegionTrigger({ className, variant = "utility" }: { className?: string; variant?: "utility" | "button" }) {
   const { region, language } = useLocale();
   const [open, setOpen] = useState(false);
+  const [stage, setStage] = useState<RegionStage>("region");
 
   useEffect(() => {
-    function onOpen() { setOpen(true); }
+    function onOpen(event: Event) {
+      const custom = event as CustomEvent<{ stage?: RegionStage }>;
+      setStage(custom.detail?.stage === "language" ? "language" : "region");
+      setOpen(true);
+    }
     window.addEventListener("parivahan:region", onOpen);
     return () => window.removeEventListener("parivahan:region", onOpen);
   }, []);
 
   return <>
     <button
-      onClick={() => setOpen(true)}
+      onClick={() => { setStage("region"); setOpen(true); }}
       aria-haspopup="dialog"
       aria-label={`Change state and language. Currently ${region.name}, ${language.english}.`}
       className={cn(
@@ -36,6 +41,6 @@ export function RegionTrigger({ className, variant = "utility" }: { className?: 
       <span>{region.name} · {language.native}</span>
       <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
     </button>
-    <RegionDialog open={open} onOpenChange={setOpen} />
+    <RegionDialog open={open} onOpenChange={setOpen} initialStage={stage} />
   </>;
 }

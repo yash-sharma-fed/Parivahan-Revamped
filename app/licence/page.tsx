@@ -1,6 +1,21 @@
 import type { Metadata } from "next";
-import { CircleUserRound, GraduationCap, RefreshCw } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { ServiceCard } from "@/components/ui/service-card";
-export const metadata:Metadata={title:"Licence Services",description:"Apply, renew, and manage driving licences with Karnataka guidance."};
-export default function LicencePage(){return <><PageHeader eyebrow="Licence Services" title="Licence Tasks Without the Sarathi Guesswork" description="KA05 identifies Bengaluru South. Fees below use Karnataka’s encoded rule pack, with a one-tap state override from the header."/><div className="page-wrap section-space grid gap-4 md:grid-cols-2 lg:grid-cols-3"><ServiceCard title="Learner’s Licence" description="Apply, pay ₹200 for 1 class, take the 10-question test, and receive a digital licence after passing." href="/licence/learner" icon={GraduationCap} mode="contactless" fee="₹200" duration="30 to 45 min"/><ServiceCard title="Driving Licence" description="Run the 30-day learner check first, then confirm whether a driving test visit is required." href="/licence/driving" icon={CircleUserRound} mode="visit" fee="₹500" duration="7 to 21 days"/><ServiceCard title="Renew a Licence" description="Apply up to 1 year before expiry. Extra medical evidence depends on age and vehicle class." href="/licence" icon={RefreshCw} mode="faceless" fee="₹200" duration="5 to 10 days"/></div></>}
+import { ServiceDirectory } from "@/components/services/service-directory";
+
+export const metadata: Metadata = {
+  title: "License Services",
+  description: "Apply for, renew, replace, and manage driving licenses, with fees and timelines from your state's rule pack.",
+};
+
+export default function LicencePage() {
+  return <>
+    <PageHeader
+      eyebrow="Sarathi"
+      title="License Services"
+      description="Apply for a learner's or driving license, renew or replace one, and update your details. Fees and lead times follow the state selected in the header."
+    />
+    <div className="page-wrap section-space">
+      <ServiceDirectory scope="licence" />
+    </div>
+  </>;
+}

@@ -6,12 +6,13 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, MessagesSquare, Send, Sparkles, X } from "lucide-react";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { buttonVariants, Button } from "@/components/ui/button";
+import { DialogScrim } from "@/components/ui/dialog-scrim";
 import { useLocale } from "@/components/locale/locale-provider";
 import { VoiceInput } from "./voice-input";
 import { answerQuestion, type Answer } from "@/lib/assist/knowledge";
 
 const suggestions = [
-  "What does a learner’s licence cost?",
+  "What does a learner’s license cost?",
   "How long does an ownership transfer take?",
   "Which documents do I need?",
   "What is hypothecation?",
@@ -63,7 +64,7 @@ export function AssistDialog() {
   function onSubmit(event: FormEvent) { event.preventDefault(); ask(query); }
 
   return <Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Portal>
-    <Dialog.Overlay className="fixed inset-0 z-[120] bg-blue-90/70 backdrop-blur-sm" />
+    <DialogScrim />
     <Dialog.Content className="fixed inset-0 z-[121] flex overscroll-contain bg-surface sm:inset-5 sm:mx-auto sm:max-w-5xl sm:rounded-lg sm:shadow-3">
       <div className="hidden w-[34%] flex-col justify-between overflow-hidden bg-blue-90 p-8 text-white md:flex">
         <div>

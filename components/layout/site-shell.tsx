@@ -15,7 +15,7 @@ import { ModeTag } from "@/components/ui/mode-tag";
 import type { DeliveryMode } from "@/lib/services";
 import { cn } from "@/lib/utils/cn";
 
-const licenceLinks = [["Learner’s Licence", "/licence/learner"], ["Driving Licence", "/licence/driving"], ["Renew a Licence", "/licence"], ["Track an Application", "/account/applications"]];
+const licenceLinks = [["Learner’s License", "/licence/learner"], ["Driving License", "/licence/driving"], ["Renew a License", "/licence"], ["Track an Application", "/account/applications"]];
 const vehicleLinks = [["Check a Vehicle", "/vehicle/lookup"], ["Transfer Ownership", "/vehicle/transfer"], ["Book a PUC Check", "/vehicle/puc"], ["Vehicle Documents", "/account"]];
 
 const emblemSlots = [
@@ -28,11 +28,11 @@ const emblemSlots = [
 type MegaItem = { label: string; href: string; icon: typeof Home; hint: string; mode: DeliveryMode };
 const megaMenus: Record<"licence" | "vehicle", { eyebrow: string; items: MegaItem[] }> = {
   licence: {
-    eyebrow: "Licence Situations",
+    eyebrow: "License Situations",
     items: [
-      { label: "Learner’s Licence", href: "/licence/learner", icon: GraduationCap, hint: "Apply and take the test online", mode: "contactless" },
-      { label: "Driving Licence", href: "/licence/driving", icon: CircleUserRound, hint: "After 30 days on a learner’s", mode: "visit" },
-      { label: "Renew a Licence", href: "/licence", icon: RefreshCw, hint: "Up to 1 year before expiry", mode: "faceless" },
+      { label: "Learner’s License", href: "/licence/learner", icon: GraduationCap, hint: "Apply and take the test online", mode: "contactless" },
+      { label: "Driving License", href: "/licence/driving", icon: CircleUserRound, hint: "After 30 days on a learner’s", mode: "visit" },
+      { label: "Renew a License", href: "/licence", icon: RefreshCw, hint: "Up to 1 year before expiry", mode: "faceless" },
       { label: "Track an Application", href: "/account/applications", icon: ShieldCheck, hint: "Service clock and next step", mode: "faceless" },
     ],
   },
@@ -55,30 +55,38 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <a href="#main-content" className="skip-link">Skip to main content</a>
     <div className="bg-[#111827] px-4 py-1.5 text-center text-[0.72rem] leading-snug text-slate-200">Independent hackathon prototype. Not affiliated with or endorsed by any government body.</div>
     <div className="bg-blue-90 text-blue-10"><div className="page-wrap flex min-h-10 items-center gap-3 overflow-x-auto text-xs"><Link href="/" className="utility-button"><Home className="size-4" strokeWidth={1.75} aria-hidden="true" />Home</Link><span className="hidden h-4 w-px bg-white/25 sm:block" /><RegionTrigger /><Link href="/about/mocked#accessibility" className="utility-button hidden md:inline-flex">Screen reader access</Link><AccessibilityControls /></div></div>
-    <header className="border-b border-line bg-surface"><div className="page-wrap grid min-h-[88px] grid-cols-[1fr_auto_1fr] items-center gap-3 py-3">
-      <div className="min-w-0 leading-tight">
-        <p className="font-devanagari text-[0.66rem] font-semibold text-blue-80 sm:text-sm">सड़क परिवहन और राजमार्ग मंत्रालय</p>
-        <p className="mt-1 max-w-[24rem] text-[0.62rem] font-semibold text-blue-90 sm:text-sm">Ministry of Road Transport and Highways</p>
-        <p className="hidden text-xs text-ink-3 lg:block">Citizen service design prototype</p>
-      </div>
-      <Link href="/" className="group grid place-items-center text-center no-underline" aria-label="Parivahan Sewa home">
-        <span className="relative block h-[70px] w-[54px]" aria-hidden="true">
+    <header className="border-b border-line bg-surface"><div className="page-wrap flex min-h-[88px] items-center justify-between gap-4 py-3">
+      <Link href="/" className="min-w-0 leading-tight no-underline" aria-label="Parivahan 2.0 home" translate="no">
+        <span className="block whitespace-nowrap text-lg font-bold tracking-wide text-blue-70 sm:text-2xl">Parivahan 2.0 🇮🇳</span>
+        {/* MoRTH's own road-safety slogan rather than an invented tagline. */}
+        <span className="font-devanagari mt-0.5 block text-[0.68rem] font-semibold text-blue-80 sm:text-sm">नागरिक परिवहन सेवाएं</span>
+      </Link>
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="min-w-0 text-right leading-tight">
+          <p className="font-devanagari text-[0.66rem] font-semibold text-blue-80 sm:text-sm">सड़क परिवहन</p>
+          <p className="mt-1 hidden text-[0.62rem] font-semibold text-blue-90 sm:block sm:text-sm">Ministry of Road Transport and Highways</p>
+          <p className="hidden text-xs text-ink-3 lg:block">Citizen service design prototype</p>
+        </div>
+        <span className="relative block h-[70px] w-[54px] shrink-0" aria-hidden="true">
           <Image src="/govtlogo-ashok-chakra.svg" alt="" fill priority sizes="54px" className="object-contain" />
         </span>
-      </Link>
-      <Link href="/" className="min-w-0 text-right no-underline" translate="no">
-        <span className="block text-sm font-bold tracking-wide text-blue-70 sm:text-2xl">PARIVAHAN SEWA</span>
-        <span className="hidden text-[0.62rem] font-semibold tracking-[0.14em] text-ink-3 sm:block">SERVICES AROUND YOUR SITUATION</span>
-      </Link>
+      </div>
     </div></header>
     <nav className="sticky top-0 z-50 bg-blue-70 text-white shadow-1" aria-label="Primary navigation"><div className="page-wrap relative flex min-h-[54px] items-center gap-1">
       <Link href="/services" className="nav-link flex">All Services</Link>
-      <button className="nav-link hidden lg:flex" aria-expanded={mega === "licence"} onClick={() => setMega(mega === "licence" ? null : "licence")}>Licence Services<ChevronDown className="size-4" aria-hidden="true" /></button>
+      <button className="nav-link hidden lg:flex" aria-expanded={mega === "licence"} onClick={() => setMega(mega === "licence" ? null : "licence")}>License Services<ChevronDown className="size-4" aria-hidden="true" /></button>
       <button className="nav-link hidden lg:flex" aria-expanded={mega === "vehicle"} onClick={() => setMega(mega === "vehicle" ? null : "vehicle")}>Vehicle Services<ChevronDown className="size-4" aria-hidden="true" /></button>
       <Link href="/challans" className="nav-link hidden md:flex">Challans</Link>
       <Link href="/contact" className="nav-link hidden xl:flex">Contact</Link>
       <div className="ml-auto hidden items-center gap-2 md:flex"><Link href="/sos" className={buttonVariants({ variant: "inverse", size: "sm" })}><HeartPulse className="size-4" strokeWidth={1.75} aria-hidden="true" />Golden Hour</Link><AccountMenu /></div>
-      <button className="ml-auto grid size-12 place-items-center rounded-sm hover:bg-white/15 md:hidden" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} onClick={() => setMobileOpen((value) => !value)}>{mobileOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}</button>
+      {/* Golden Hour sits in the mobile bar too. It is the one link someone may need while
+          stopped at the roadside, so it cannot be buried behind the hamburger. */}
+      <div className="ml-auto flex items-center gap-1 md:hidden">
+        <Link href="/sos" className={cn(buttonVariants({ variant: "inverse", size: "sm" }), "gap-1.5 px-3")} aria-label="Golden Hour emergency help">
+          <HeartPulse className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" /><span className="hidden sm:inline">Golden Hour</span>
+        </Link>
+        <button className="grid size-12 place-items-center rounded-sm hover:bg-white/15" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} onClick={() => setMobileOpen((value) => !value)}>{mobileOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}</button>
+      </div>
       {mega && <div className="absolute inset-x-0 top-full hidden border-b-4 border-blue-70 bg-surface text-ink shadow-3 lg:block" onMouseLeave={() => setMega(null)}>
         <div className="grid grid-cols-[1.6fr_1fr] gap-8 px-6 py-6">
           <div>
@@ -104,12 +112,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </li>)}
             </ul>
             <Link href={mega === "licence" ? "/licence" : "/vehicle"} onClick={() => setMega(null)} className="mt-3 inline-flex items-center gap-1.5 px-3 font-semibold">
-              All {mega === "licence" ? "licence" : "vehicle"} services<ChevronDown className="size-4 -rotate-90" aria-hidden="true" />
+              All {mega === "licence" ? "license" : "vehicle"} services<ChevronDown className="size-4 -rotate-90" aria-hidden="true" />
             </Link>
           </div>
           <div className="rounded bg-blue-05 p-5">
             <p className="font-semibold text-blue-90">You do not need to know the department</p>
-            <p className="mt-2 text-sm text-ink-2">Licence services run on Sarathi. Vehicle services run on Vahan. You should not need to know which one owns your problem.</p>
+            <p className="mt-2 text-sm text-ink-2">License services run on Sarathi. Vehicle services run on Vahan. You should not need to know which one owns your problem.</p>
             <div className="mt-4 space-y-2 border-t border-blue-10 pt-4">
               {(["contactless", "faceless", "visit"] as const).map((mode) => <div key={mode} className="flex items-center gap-2 text-xs text-ink-2">
                 <ModeTag mode={mode} />
@@ -125,29 +133,34 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <div className="page-wrap grid gap-10 lg:grid-cols-[1.15fr_1.85fr]">
         <div>
           <div className="flex items-center gap-4">
-            <span className="relative block h-20 w-14 shrink-0 rounded-sm bg-white" aria-hidden="true"><Image src="/govtlogo-ashok-chakra.svg" alt="" fill sizes="56px" className="object-contain p-1" /></span>
-            <div><p className="text-2xl font-bold tracking-wide text-white">PARIVAHAN SEWA</p><p className="font-devanagari mt-1 text-sm text-blue-10">नागरिक परिवहन सेवाएं</p></div>
+            <span className="relative block h-20 w-14 shrink-0" aria-hidden="true"><Image src="/govtlogo-ashok-chakra.svg" alt="" fill sizes="56px" className="object-contain brightness-0 invert" /></span>
+            <div><p className="text-2xl font-bold tracking-wide text-white">PARIVAHAN 2.0</p><p className="font-devanagari mt-1 text-sm text-blue-10">नागरिक परिवहन सेवाएं</p></div>
           </div>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-blue-10">Road transport services organised around the citizen’s situation, with the responsible system and state rules kept visible.</p>
           <Link href="/about/mocked" className="mt-5 inline-flex min-h-[46px] items-center rounded-sm border border-white/30 px-4 font-semibold text-white no-underline hover:bg-white/10">Read what is mocked</Link>
         </div>
         <div className="grid gap-8 sm:grid-cols-3">
-          <FooterColumn title="Citizen services" items={[["All Services", "/services"], ["Licence and Sarathi", "/licence"], ["Vehicle and Vahan", "/vehicle"], ["Review Challans", "/challans"]]} />
+          <FooterColumn title="Citizen services" items={[["All Services", "/services"], ["License and Sarathi", "/licence"], ["Vehicle and Vahan", "/vehicle"], ["Review Challans", "/challans"]]} />
           <FooterColumn title="Help and safety" items={[["Ask Saathi", "/assist"], ["Golden Hour", "/sos"], ["Track Applications", "/account/applications"], ["Contact and Grievance", "/contact"]]} />
           <FooterColumn title="Account and trust" items={[["My Account", "/account"], ["Sign In", "/login"], ["What Is Mocked", "/about/mocked"], ["Accessibility", "/about/mocked#accessibility"]]} />
         </div>
       </div>
       <div className="page-wrap mt-10 border-t border-white/20 pt-8">
-        <p className="text-sm font-semibold text-white">Related official portals</p>
-        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {emblemSlots.map((slot) => <li key={slot.label}>
-            <a href={slot.href} target="_blank" rel="noreferrer noopener" aria-label={`${slot.label}, opens official site`} className="grid min-h-[88px] place-items-center rounded border border-white/20 bg-white px-4 text-center no-underline shadow-1 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-blue-05 motion-reduce:transform-none">
-              <span className="relative h-14 w-full">
-                <Image src={slot.image} alt={slot.label} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-contain" />
-              </span>
-            </a>
-          </li>)}
-        </ul>
+        <p className="text-sm font-semibold text-white">Associated government institutions</p>
+        {/* One white band rather than a white plate per logo: the marks are transparent PNG/SVG,
+            so individual plates boxed them at uneven sizes. Equal frame height normalises the
+            square marks (DigiLocker) against the wide ones (NHAI, MoRTH). */}
+        <div className="mt-4 rounded-lg bg-white p-3 shadow-1">
+          <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+            {emblemSlots.map((slot) => <li key={slot.label}>
+              <a href={slot.href} target="_blank" rel="noreferrer noopener" aria-label={`${slot.label}, opens official site`} className="grid min-h-[92px] place-items-center rounded px-4 text-center no-underline transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-blue-05 motion-reduce:transform-none">
+                <span className="relative h-16 w-full">
+                  <Image src={slot.image} alt={slot.label} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-contain" />
+                </span>
+              </a>
+            </li>)}
+          </ul>
+        </div>
         <div className="mt-7 grid gap-4 border-t border-white/20 pt-5 text-xs leading-relaxed text-blue-10 md:grid-cols-[1fr_auto] md:items-end">
           <p className="max-w-4xl">This independent prototype does not connect to Sarathi, Vahan, eChallan, DigiLocker, Aadhaar, 112, an insurer, a payment gateway, or any live government system. Official marks link to their own websites and do not imply endorsement.</p>
           <p className="font-semibold text-white">Built for Build What Moves India</p>

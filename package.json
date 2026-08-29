@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "opennextjs-cloudflare build && node scripts/package-sites-build.mjs",
+    "build": "next build",
+    "build:cf": "opennextjs-cloudflare build && node scripts/package-sites-build.mjs",
     "build:next": "next build",
     "start": "next start",
     "preview:worker": "opennextjs-cloudflare preview",

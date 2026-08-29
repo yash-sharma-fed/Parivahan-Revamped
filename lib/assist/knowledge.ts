@@ -27,7 +27,7 @@ export type Answer = {
 
 const GOV_SOURCES = {
   parivahan: { label: "Parivahan Sewa", href: "https://parivahan.gov.in/" },
-  sarathi: { label: "Sarathi, licence services", href: "https://sarathi.parivahan.gov.in/" },
+  sarathi: { label: "Sarathi, license services", href: "https://sarathi.parivahan.gov.in/" },
   vahan: { label: "Vahan, vehicle services", href: "https://vahan.parivahan.gov.in/" },
   morth: { label: "Ministry of Road Transport and Highways", href: "https://morth.gov.in/" },
   echallan: { label: "eChallan", href: "https://echallan.parivahan.gov.in/" },
@@ -36,8 +36,8 @@ const GOV_SOURCES = {
 /** Words that point at a service, longest and most specific first. */
 const SERVICE_TERMS: { key: ServiceKey | "puc" | "challan" | "golden-hour"; terms: string[] }[] = [
   { key: "learner-licence", terms: ["learner", "learners", "ll", "लर्नर", "सीखने"] },
-  { key: "driving-licence", terms: ["driving licence", "driving license", "permanent licence", "dl test", "driving test", "ड्राइविंग"] },
-  { key: "licence-renewal", terms: ["renew", "renewal", "expired licence", "नवीनीकरण"] },
+  { key: "driving-licence", terms: ["driving license", "driving license", "permanent license", "dl test", "driving test", "ड्राइविंग"] },
+  { key: "licence-renewal", terms: ["renew", "renewal", "expired license", "नवीनीकरण"] },
   { key: "vehicle-transfer", terms: ["transfer", "sold", "sell", "buyer", "ownership", "बेचा", "खरीदार"] },
   { key: "puc", terms: ["puc", "pollution", "emission", "प्रदूषण"] },
   { key: "challan", terms: ["challan", "fine", "penalty", "camera", "चालान"] },
@@ -59,7 +59,7 @@ const DEFINITIONS: Record<string, { term: string; body: string; source: { label:
   noc: { term: "NOC", body: "No Objection Certificate. Your current state issues it before a vehicle can be re-registered in another state. It is Form 28, and it is the slowest step in an interstate transfer.", source: GOV_SOURCES.vahan },
   hypothecation: { term: "Hypothecation", body: "The bank's charge on a financed vehicle. Until it is removed with Form 35 and the bank's NOC, the registration still names the financier and the vehicle cannot be transferred.", source: GOV_SOURCES.vahan },
   rc: { term: "RC", body: "Registration Certificate. The document proving a vehicle is registered to an owner, held on the Vahan record.", source: GOV_SOURCES.vahan },
-  ll: { term: "Learner's licence", body: "The first stage licence. It is valid 6 months, and you must hold it at least 30 days before applying for a permanent driving licence.", source: GOV_SOURCES.sarathi },
+  ll: { term: "Learner's license", body: "The first stage license. It is valid 6 months, and you must hold it at least 30 days before applying for a permanent driving license.", source: GOV_SOURCES.sarathi },
   "form 29": { term: "Form 29", body: "The seller's notice of transfer. The seller files it to report that the vehicle has changed hands.", source: GOV_SOURCES.vahan },
   "form 30": { term: "Form 30", body: "The buyer's application for transfer. It must be filed within 14 days in-state, or 45 days for an interstate transfer.", source: GOV_SOURCES.vahan },
   "lok adalat": { term: "Lok Adalat", body: "A settlement forum that sits roughly quarterly. Traffic fines are often reduced there, but the challan stays open until the sitting, so the vehicle remains blocked for transfer.", source: GOV_SOURCES.echallan },
@@ -98,9 +98,9 @@ const SERVICE_HREF: Record<string, string> = {
 };
 
 const SERVICE_LABEL: Record<string, string> = {
-  "learner-licence": "Learner’s licence",
-  "driving-licence": "Driving licence",
-  "licence-renewal": "Licence renewal",
+  "learner-licence": "Learner’s license",
+  "driving-licence": "Driving license",
+  "licence-renewal": "License renewal",
   "vehicle-transfer": "Ownership transfer",
   puc: "PUC check",
   challan: "Challans",
@@ -109,9 +109,9 @@ const SERVICE_LABEL: Record<string, string> = {
 
 /** Fee lines per service, keyed into the state rule pack. */
 const FEE_LINES: Record<string, { label: string; key: keyof ReturnType<typeof getStatePack>["fees"] }[]> = {
-  "learner-licence": [{ label: "Licence issue", key: "learnerLicenceIssue" }, { label: "Online test", key: "learnerTest" }],
-  "driving-licence": [{ label: "Driving test", key: "drivingTest" }, { label: "Licence issue", key: "drivingLicenceIssue" }],
-  "licence-renewal": [{ label: "Licence issue", key: "drivingLicenceIssue" }],
+  "learner-licence": [{ label: "License issue", key: "learnerLicenceIssue" }, { label: "Online test", key: "learnerTest" }],
+  "driving-licence": [{ label: "Driving test", key: "drivingTest" }, { label: "License issue", key: "drivingLicenceIssue" }],
+  "licence-renewal": [{ label: "License issue", key: "drivingLicenceIssue" }],
   "vehicle-transfer": [{ label: "Transfer, motorcycle", key: "ownershipTransferMotorcycle" }, { label: "Transfer, car", key: "ownershipTransferCar" }],
   puc: [{ label: "Motorcycle", key: "pucMotorcycle" }, { label: "Car", key: "pucCar" }],
 };
@@ -202,7 +202,7 @@ export function answerQuestion(query: string, regionCode: string): Answer {
       heading: `Who can apply for ${spec.title.toLowerCase()}`,
       summary: spec.minimumAge
         ? `You must be at least ${spec.minimumAge}. A geared motorcycle or car needs 18; a motorcycle without gears up to 50cc is open from 16 with guardian consent.`
-        : "Eligibility depends on your existing licence and its expiry date rather than on age alone.",
+        : "Eligibility depends on your existing license and its expiry date rather than on age alone.",
       points: [
         "Eligibility here is decided by rules, never by the assistant.",
         "The readiness check confirms your documents actually support the claim.",
@@ -221,7 +221,7 @@ export function answerQuestion(query: string, regionCode: string): Answer {
       summary: `Your registration series is ${region.code}. Which office handles you is decided by the address on your identity record, not by where you are standing right now.`,
       points: [
         "A mismatch between your address proof and identity record changes which office is responsible, so the readiness check flags it.",
-        "Registration and licence records for this state follow that state's fee pack.",
+        "Registration and license records for this state follow that state's fee pack.",
       ],
       href: "/documents/check",
       actionLabel: "Check which address governs",
@@ -263,7 +263,7 @@ export function answerQuestion(query: string, regionCode: string): Answer {
     heading: "Tell me a bit more",
     summary: "I can answer what something costs in your state, how long it takes, which documents you need, or what a term like NOC or hypothecation means.",
     points: [
-      "Try: what does a learner’s licence cost",
+      "Try: what does a learner’s license cost",
       "Try: which documents do I need to transfer my bike",
       "Try: what is hypothecation",
     ],

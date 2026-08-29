@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const suggestions = ["Learner’s licence", "A challan I did not commit", "I sold my bike", "What is PUC?"];
+const suggestions = ["Learner’s license", "A challan I did not commit", "I sold my bike", "What is PUC?"];
 export function HeroSearch() {
   const [query, setQuery] = useState("");
   // Always actionable: an empty submit opens assisted mode on its own suggestions rather

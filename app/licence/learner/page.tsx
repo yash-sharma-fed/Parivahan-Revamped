@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { StateFeePanel } from "@/components/licence/state-fee-panel";
 import { buttonVariants } from "@/components/ui/button";
 
-export const metadata: Metadata = { title: "Learner’s Licence", description: "Eligibility, documents, fees, and online test for a learner’s licence." };
+export const metadata: Metadata = { title: "Learner’s License", description: "Eligibility, documents, fees, and online test for a learner’s license." };
 
 const checklist = [
   "You are at least 18 for a geared motorcycle or car.",
@@ -17,9 +17,9 @@ const checklist = [
 export default function LearnerOverview() {
   return <>
     <PageHeader
-      eyebrow="Learner’s Licence"
+      eyebrow="Learner’s License"
       title="Apply and Take the Test Online"
-      description="The full journey takes about 30 to 45 minutes. Passing 6 of 10 questions issues a digital learner’s licence in this prototype."
+      description="The full journey takes about 30 to 45 minutes. Passing 6 of 10 questions issues a digital learner’s license in this prototype."
     >
       <Link href="/licence/learner/apply" className={buttonVariants({ variant: "hero", size: "lg" })}>
         Start Application<ArrowRight className="size-5" aria-hidden="true" />
@@ -48,8 +48,8 @@ export default function LearnerOverview() {
         </div>
       </div>
       <StateFeePanel
-        title="Learner’s licence, 1 vehicle class"
-        lines={[{ label: "Licence issue", key: "learnerLicenceIssue" }, { label: "Online test", key: "learnerTest" }]}
+        title="Learner’s license, 1 vehicle class"
+        lines={[{ label: "License issue", key: "learnerLicenceIssue" }, { label: "Online test", key: "learnerTest" }]}
         note="Digital issue is immediate after passing in this prototype."
       />
     </div>

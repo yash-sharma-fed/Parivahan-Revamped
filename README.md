@@ -1,4 +1,4 @@
-# Parivahan Sewa Revamp
+# Parivahan 2.0
 
 An independent Build What Moves India prototype that reorganises transport services around citizen situations. It is not affiliated with the Ministry of Road Transport and Highways or any government body.
 
@@ -40,4 +40,4 @@ All people, vehicles, documents, payments, and cases are synthetic. See `/about/
 
 The India outline is derived from the free Survey of India vector published for website use. Route paths are generalised city-centroid lines for context, not navigation geometry.
 
-The masthead emblem and related-portal marks are supplied local assets. They link to official sites and do not imply endorsement. The separate app icon was generated for this prototype and combines a compact car with a restrained tricolour windscreen.
+The masthead emblem and related-portal marks are supplied local assets. They link to official sites and do not imply endorsement. The separate app icon is an original monogram: a white P on the masthead navy with a single amber accent, kept deliberately plain so it stays legible at favicon sizes.

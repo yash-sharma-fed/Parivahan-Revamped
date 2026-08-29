@@ -8,7 +8,7 @@ The initial prompt specified the full product brief, technology choices, service
 
 ### Codex Contribution
 
-- Inspected the design token document, Vercel interface guidelines, learner licence research PDF, and HTML visual reference.
+- Inspected the design token document, Vercel interface guidelines, learner license research PDF, and HTML visual reference.
 - Confirmed the research findings about missed validation feedback, unclear relation wording, a hidden same-address option, and difficult document uploads.
 - Scaffolded the strict Next.js 15 project and began the versioned rules data layer before any product UI.
 

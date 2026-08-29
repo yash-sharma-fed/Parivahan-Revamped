@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 /**
  * Floating launcher for Saathi, the guided assistant.
  *
- * "Saathi" means companion, and sits deliberately close to Sarathi, the licence system it
+ * "Saathi" means companion, and sits deliberately close to Sarathi, the license system it
  * helps you avoid having to know about. A floating launcher rather than a nav item, because
  * help is wanted at the moment a page confuses you, not from the top of the page.
  *

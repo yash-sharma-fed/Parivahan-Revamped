@@ -13,7 +13,7 @@ const CitizensSchema = z.array(z.object({
     vehicleClass: z.enum(["motorcycle", "car", "electric"]),
     registrationYear: z.number(),
   }).passthrough(),
-  licence: z.object({ licenceNumber: z.string() }).passthrough(),
+  license: z.object({ licenceNumber: z.string() }).passthrough(),
 }));
 
 export async function GET() {

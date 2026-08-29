@@ -42,7 +42,7 @@ export type ServiceItem = {
 };
 
 export const groupLabel: Record<ServiceGroup, string> = {
-  licence: "Licence and driver",
+  licence: "License and driver",
   vehicle: "Vehicle and registration",
   compliance: "Compliance and enforcement",
   support: "Help, status, and safety",
@@ -58,19 +58,19 @@ export const groupBlurb: Record<ServiceGroup, string> = {
 export const modeLabel: Record<DeliveryMode, string> = { contactless: "Contactless", faceless: "Faceless", visit: "Needs a visit" };
 
 export const services: readonly ServiceItem[] = [
-  // ---------------------------------------------------------------- Licence
+  // ---------------------------------------------------------------- License
   {
-    id: "learner-licence", title: "Apply for a Learner’s Licence",
-    description: "Complete identity checks, pay the state fee, take the 10-question test online, and receive the digital licence after passing.",
+    id: "learner-licence", title: "Apply for a Learner’s License",
+    description: "Complete identity checks, pay the state fee, take the 10-question test online, and receive the digital license after passing.",
     href: "/licence/learner", mode: "contactless", fee: "₹200", duration: "30 to 45 min",
     group: "licence", icon: GraduationCap, status: "live", origin: "existing",
     forms: ["Form 1", "Form 2"],
     steps: ["Confirm eligibility and RTO", "Electronic identity check", "Personal and address details", "Choose vehicle classes", "Upload documents", "Pay and take the test"],
-    gotcha: "The licence is valid 6 months, and you must hold it 30 days before applying for a permanent licence.",
+    gotcha: "The license is valid 6 months, and you must hold it 30 days before applying for a permanent license.",
   },
   {
-    id: "driving-licence", title: "Apply for a Driving Licence",
-    description: "Book and take the driving test once your learner’s licence is at least 30 days old.",
+    id: "driving-licence", title: "Apply for a Driving License",
+    description: "Book and take the driving test once your learner’s license is at least 30 days old.",
     href: "/licence/driving", mode: "visit", fee: "₹500", duration: "7 to 21 days",
     group: "licence", icon: CircleUserRound, status: "live", origin: "existing",
     forms: ["Form 4", "Form 1A if over 40"],
@@ -78,7 +78,7 @@ export const services: readonly ServiceItem[] = [
     gotcha: "A certificate from a recognised driving school can remove the test visit entirely.",
   },
   {
-    id: "licence-renewal", title: "Renew a Driving Licence",
+    id: "licence-renewal", title: "Renew a Driving License",
     description: "Apply up to 1 year before expiry, or within the grace period after it.",
     href: "/licence", mode: "faceless", fee: "₹200", duration: "5 to 10 days",
     group: "licence", icon: RefreshCw, status: "listed", origin: "existing",
@@ -86,52 +86,52 @@ export const services: readonly ServiceItem[] = [
     gotcha: "Renewing more than 5 years after expiry usually means retaking the driving test.",
   },
   {
-    id: "duplicate-licence", title: "Duplicate Driving Licence",
-    description: "Replace a licence that has been lost, stolen, or damaged beyond reading.",
+    id: "duplicate-licence", title: "Duplicate Driving License",
+    description: "Replace a license that has been lost, stolen, or damaged beyond reading.",
     mode: "faceless", fee: "₹200", duration: "5 to 10 days",
     group: "licence", icon: IdCard, status: "listed", origin: "existing",
     forms: ["Form LLD"],
-    gotcha: "A police report is normally required when the licence was stolen rather than misplaced.",
+    gotcha: "A police report is normally required when the license was stolen rather than misplaced.",
   },
   {
-    id: "licence-address", title: "Change Address on a Licence",
-    description: "Update the address held against your driving licence after moving.",
+    id: "licence-address", title: "Change Address on a License",
+    description: "Update the address held against your driving license after moving.",
     mode: "faceless", fee: "₹200", duration: "7 to 15 days",
     group: "licence", icon: MapPinned, status: "listed", origin: "existing",
     forms: ["Form 33"],
-    gotcha: "Moving to another state transfers your licence record, which takes longer than a same-state change.",
+    gotcha: "Moving to another state transfers your license record, which takes longer than a same-state change.",
   },
   {
     id: "add-vehicle-class", title: "Add a Vehicle Class",
-    description: "Add another class, such as a car to an existing motorcycle licence, without reapplying from scratch.",
+    description: "Add another class, such as a car to an existing motorcycle license, without reapplying from scratch.",
     mode: "visit", fee: "₹500", duration: "7 to 21 days",
     group: "licence", icon: FileStack, status: "listed", origin: "existing",
     forms: ["Form 8"],
-    gotcha: "You need a fresh learner’s licence for the new class before the test can be booked.",
+    gotcha: "You need a fresh learner’s license for the new class before the test can be booked.",
   },
   {
     id: "international-permit", title: "International Driving Permit",
-    description: "A permit recognised abroad, issued against a valid Indian driving licence.",
+    description: "A permit recognised abroad, issued against a valid Indian driving license.",
     mode: "visit", fee: "₹1,000", duration: "3 to 7 days",
     group: "licence", icon: Globe2, status: "listed", origin: "existing",
     forms: ["Form 4A", "Form 1A"],
-    gotcha: "Valid for 1 year only, and it must be issued by the RTO that holds your licence.",
+    gotcha: "Valid for 1 year only, and it must be issued by the RTO that holds your license.",
   },
   {
-    id: "licence-extract", title: "Driving Licence Extract",
-    description: "An official abstract of your licence record, often asked for by employers and insurers.",
+    id: "licence-extract", title: "Driving License Extract",
+    description: "An official abstract of your license record, often asked for by employers and insurers.",
     mode: "contactless", fee: "₹200", duration: "1 to 3 days",
     group: "licence", icon: ScrollText, status: "listed", origin: "existing",
   },
   {
-    id: "conductor-licence", title: "Conductor’s Licence",
-    description: "The licence required to work as a conductor on a public service vehicle.",
+    id: "conductor-licence", title: "Conductor’s License",
+    description: "The license required to work as a conductor on a public service vehicle.",
     mode: "visit", fee: "₹200", duration: "10 to 20 days",
     group: "licence", icon: Contact, status: "listed", origin: "existing",
     forms: ["Form 2 (conductor)", "Medical certificate"],
   },
   {
-    id: "driving-school", title: "Driving School Licence",
+    id: "driving-school", title: "Driving School License",
     description: "Licensing and renewal for an establishment that trains drivers.",
     mode: "visit", fee: "From ₹10,000", duration: "30 to 60 days",
     group: "licence", icon: Building2, status: "listed", origin: "existing",
@@ -288,7 +288,7 @@ export const services: readonly ServiceItem[] = [
   },
   {
     id: "vehicle-documents", title: "Vehicle Documents",
-    description: "Keep the RC, PUC, insurance, and issued licences together after DigiLocker consent.",
+    description: "Keep the RC, PUC, insurance, and issued licenses together after DigiLocker consent.",
     href: "/account", mode: "contactless", fee: "Free", duration: "2 to 5 min",
     group: "vehicle", icon: Bike, status: "live", origin: "existing",
   },

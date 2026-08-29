@@ -30,7 +30,7 @@ type DemoContextValue = DemoState & {
   resetDemo: () => void;
 };
 
-const ALL_DOCUMENTS = ["Driving licence", "Registration certificates", "PUC certificate"];
+const ALL_DOCUMENTS = ["Driving license", "Registration certificates", "PUC certificate"];
 const initialState: DemoState = { signedIn:false, personaId:DEFAULT_PERSONA_ID, digilockerDocuments:[], learnerApplication:null, learnerIssued:false, testAttempts:0, paidChallans:[], contestedChallans:[], transferReceipt:null };
 const DemoContext=createContext<DemoContextValue|null>(null);
 

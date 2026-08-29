@@ -2,25 +2,37 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { Check, ChevronLeft, Crosshair, Globe, Languages as LanguagesIcon, MapPin, Search, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { DialogScrim } from "@/components/ui/dialog-scrim";
 import { useLocale } from "./locale-provider";
 import { getLanguage, languages, regions } from "@/lib/locale/regions";
 import { cn } from "@/lib/utils/cn";
 
 function normalise(value: string) { return value.toLocaleLowerCase("en-IN").trim(); }
 
-export function RegionDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export type RegionStage = "region" | "language";
+
+/**
+ * State and language chooser. `initialStage` lets a caller open straight into the language
+ * step, which is what the language control in the utility bar needs.
+ */
+export function RegionDialog({ open, onOpenChange, initialStage = "region" }: { open: boolean; onOpenChange: (open: boolean) => void; initialStage?: RegionStage }) {
   const locale = useLocale();
-  const [stage, setStage] = useState<"region" | "language">("region");
+  const [stage, setStage] = useState<RegionStage>(initialStage);
+  const scroller = useRef<HTMLDivElement>(null);
   const [draftRegion, setDraftRegion] = useState(locale.regionCode);
   const [query, setQuery] = useState("");
   const [locating, setLocating] = useState<"idle" | "working" | "denied" | "unsupported">("idle");
 
   useEffect(() => {
     if (!open) return;
-    setStage("region"); setDraftRegion(locale.regionCode); setQuery(""); setLocating("idle");
-  }, [open, locale.regionCode]);
+    setStage(initialStage); setDraftRegion(locale.regionCode); setQuery(""); setLocating("idle");
+  }, [open, initialStage, locale.regionCode]);
+
+  // Each step is a fresh list, so it starts at the top. Carrying the state list scroll
+  // position into the language list drops you into the middle of unrelated options.
+  useEffect(() => { scroller.current?.scrollTo({ top: 0 }); }, [stage]);
 
   const filteredRegions = useMemo(() => {
     const needle = normalise(query);
@@ -56,7 +68,7 @@ export function RegionDialog({ open, onOpenChange }: { open: boolean; onOpenChan
 
   return <Dialog.Root open={open} onOpenChange={onOpenChange}>
     <Dialog.Portal>
-      <Dialog.Overlay className="fixed inset-0 z-[120] bg-blue-90/60 backdrop-blur-sm" />
+      <DialogScrim />
       <Dialog.Content className="fixed inset-x-0 bottom-0 z-[121] flex max-h-[88vh] flex-col rounded-t-lg bg-surface shadow-3 sm:inset-0 sm:m-auto sm:h-[min(40rem,88vh)] sm:max-w-2xl sm:rounded-lg">
         <div className="flex items-start gap-3 border-b border-line p-5">
           {stage === "language" && <button onClick={() => setStage("region")} className="grid size-10 shrink-0 place-items-center rounded-sm border border-line hover:bg-blue-05" aria-label="Back to states">
@@ -101,7 +113,7 @@ export function RegionDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           </div>}
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto p-4">
+        <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto p-4">
           {stage === "region" ? <>
             {filteredRegions.length === 0 && <p className="p-6 text-center text-sm text-ink-2">No state or union territory matches &ldquo;{query}&rdquo;.</p>}
             <ul className="grid gap-1 sm:grid-cols-2">

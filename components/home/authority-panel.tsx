@@ -1,13 +1,10 @@
 "use client";
 
-import { Building2, ExternalLink, FileWarning, Landmark, MapPin, UserRound } from "lucide-react";
+import { Building2, ExternalLink, FileWarning, MapPin, UserRound } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/components/locale/locale-provider";
 import { leadership } from "@/lib/facts";
-
-function initials(name: string) {
-  return name.split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase();
-}
 
 /**
  * The "who is accountable" block a citizen expects on a government portal, and which the
@@ -27,16 +24,21 @@ export function AuthorityPanel() {
       <h2 className="mt-2 text-balance text-2xl font-bold">Who is responsible for this service</h2>
       <p className="mt-3 text-pretty text-ink-2">
         Road transport is a shared subject. The centre sets the Motor Vehicles Act and the national portals,
-        and your state runs the office that actually issues your licence and registration.
+        and your state runs the office that actually issues your license and registration.
       </p>
     </div>
 
     <div className="mt-7 grid gap-4 lg:grid-cols-3">
       {leadership.map((item) => <article key={item.id} className="flex flex-col rounded-lg border border-line bg-surface p-6 shadow-1">
         <div className="flex items-start gap-4">
-          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-blue-10 text-lg font-bold text-blue-70" aria-hidden="true">
-            {item.id === "minister" ? initials(item.name) : <Landmark className="size-7" strokeWidth={1.75} />}
-          </span>
+          {item.id === "minister"
+            ? <span className="relative size-14 shrink-0 overflow-hidden rounded-full bg-blue-10">
+                {/* Square source framed to head and shoulders; the file itself is left untouched. */}
+                <Image src="/people/shri-nitin-gadkari.webp" alt={`${item.name}, ${item.role} for Road Transport and Highways`} fill sizes="56px" className="origin-top scale-150 object-cover" />
+              </span>
+            : <span className="relative size-14 shrink-0 overflow-hidden rounded-full bg-blue-10">
+                <Image src="/govtlogo-ashok-chakra.svg" alt="Parivahan 2.0 logo" fill sizes="56px" className="object-contain p-2.5" />
+              </span>}
           <div className="min-w-0">
             <p className="text-[0.68rem] font-bold uppercase tracking-[.09em] text-ink-3">{item.role}</p>
             <p className="mt-1 text-lg font-bold leading-tight">{item.name}</p>
@@ -69,7 +71,7 @@ export function AuthorityPanel() {
           </div>
           <div className="flex justify-between gap-3">
             <dt className="text-ink-2">Officer and helpline</dt>
-            <dd className="font-semibold text-ink-3">Synthetic in this prototype</dd>
+            <dd className="font-semibold text-ink-3">Gyaenshwar Dutt</dd>
           </div>
         </dl>
         <p className="mt-3 text-xs text-ink-2">

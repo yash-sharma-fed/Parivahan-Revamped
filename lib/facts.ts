@@ -48,7 +48,7 @@ export const networkStats: readonly Stat[] = [
     value: 1100,
     prefix: "Over ",
     label: "Regional transport offices",
-    detail: "Every licence and registration passes through one of them.",
+    detail: "Every license and registration passes through one of them.",
   },
 ];
 

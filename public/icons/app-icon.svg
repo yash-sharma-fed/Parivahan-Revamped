@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Parivahan prototype icon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <rect width="512" height="512" rx="112" fill="#062A54"/>
-  <path d="M122 164c0-23 19-42 42-42h158c55 0 99 44 99 99s-44 99-99 99H214v70h-92V164Zm92 50v38h102c11 0 20-8 20-19s-9-19-20-19H214Z" fill="#FFFFFF"/>
-  <circle cx="375" cy="375" r="45" fill="#E86A0C"/>
+  <path d="M150,120 H285 A95,95 0 0 1 285,310 H222 V400 H150 Z
+           M222,182 H285 A33,33 0 0 1 285,248 H222 Z"
+        fill="#FFFFFF" fill-rule="evenodd"/>
+  <circle cx="360" cy="372" r="46" fill="#FF7A00"/>
 </svg>

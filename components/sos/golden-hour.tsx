@@ -14,7 +14,7 @@ const emergencyProfiles = {
     city: "Bengaluru",
     name: "Ananya Rao",
     bloodGroup: "O+",
-    licence: "KA05 2026 0000000",
+    license: "KA05 2026 0000000",
     vehicle: "KA05 ZZ 0000, Ather 450X",
     insurer: "MitraSure General Insurance",
     policy: "MSGI-MTR-KA-26-4182",
@@ -30,7 +30,7 @@ const emergencyProfiles = {
     city: "Delhi",
     name: "Meera Sharma",
     bloodGroup: "A+",
-    licence: "DL09 2026 0000000",
+    license: "DL09 2026 0000000",
     vehicle: "DL09 ZZ 0000, TVS iQube",
     insurer: "Suraksha Motor Insurance",
     policy: "SMI-DL-26-7319",
@@ -77,7 +77,7 @@ export function GoldenHour() {
     window.setTimeout(() => setCopied(false), 1800);
   }
 
-  if (stage === "idle") return <div className="page-wrap section-space"><div className="grid items-center gap-8 lg:grid-cols-2"><div><span className="eyebrow text-red">Golden Hour</span><h1 className="mt-3 max-w-xl text-balance text-4xl font-bold">Structured Help When a Bystander Knows Nothing</h1><p className="mt-4 max-w-xl text-pretty text-ink-2">The transport record already holds the vehicle, licence, insurer, and emergency contact. This card brings the synthetic version together before a 112 call.</p><button className="mt-7 flex min-h-[124px] w-full max-w-lg items-center justify-center gap-4 rounded-lg bg-red p-6 text-left text-white shadow-3" onClick={() => { setCount(3); setSeconds(86400); setStage("countdown"); }}><Siren className="size-12 shrink-0" strokeWidth={1.75} aria-hidden="true"/><span><b className="block text-2xl">Press for Emergency</b><span className="mt-1 block text-sm text-white">A 3-second cancellable countdown prevents accidental activation.</span></span></button><p className="mt-4 flex max-w-lg gap-2 text-sm text-ink-3"><ShieldCheck className="size-5 shrink-0" aria-hidden="true"/>This page and its emergency card are cached for offline access after the first visit.</p></div><Image src="/illustrations/golden-hour.webp" alt="A phone showing an emergency identity card lying on a dusk highway as an ambulance approaches" width={1400} height={933} priority className="w-full rounded-lg shadow-2"/></div></div>;
+  if (stage === "idle") return <div className="page-wrap section-space"><div className="grid items-center gap-8 lg:grid-cols-2"><div><span className="eyebrow text-red">Golden Hour</span><h1 className="mt-3 max-w-xl text-balance text-4xl font-bold">Structured Help When a Bystander Knows Nothing</h1><p className="mt-4 max-w-xl text-pretty text-ink-2">The transport record already holds the vehicle, license, insurer, and emergency contact. This card brings the synthetic version together before a 112 call.</p><button className="mt-7 flex min-h-[124px] w-full max-w-lg items-center justify-center gap-4 rounded-lg bg-red p-6 text-left text-white shadow-3" onClick={() => { setCount(3); setSeconds(86400); setStage("countdown"); }}><Siren className="size-12 shrink-0" strokeWidth={1.75} aria-hidden="true"/><span><b className="block text-2xl">Press for Emergency</b><span className="mt-1 block text-sm text-white">A 3-second cancellable countdown prevents accidental activation.</span></span></button><p className="mt-4 flex max-w-lg gap-2 text-sm text-ink-3"><ShieldCheck className="size-5 shrink-0" aria-hidden="true"/>This page and its emergency card are cached for offline access after the first visit.</p></div><Image src="/illustrations/golden-hour.webp" alt="A driver stands on the shoulder of a highway at sunset making a phone call beside a car with its bonnet open, while a roadside assistance technician in high-visibility overalls works on the engine and a help van waits behind" width={1248} height={1872} priority className="mx-auto w-full max-w-sm rounded-lg shadow-2 lg:max-w-md"/></div></div>;
 
   if (stage === "countdown") return <div className="fixed inset-0 z-[110] grid place-items-center bg-[#101927] p-5 text-white"><div className="text-center" aria-live="assertive"><p className="eyebrow text-white/70">Emergency Card Opens In</p><p className="mono mt-4 text-8xl font-bold">{count}</p><Button variant="inverse" size="lg" className="mt-8 min-w-56" onClick={() => setStage("idle")}><X className="size-6" aria-hidden="true"/>Cancel</Button></div></div>;
 
@@ -91,7 +91,7 @@ export function GoldenHour() {
       <section className="rounded-lg bg-white p-6 text-[#101927] shadow-3">
         <p className="eyebrow text-[#4A5568]">Emergency Identity Card</p>
         <h1 className="mt-2 text-3xl font-bold">{profile.name} <span className="ml-2 rounded bg-red-10 px-2 py-1 text-xl text-red">{profile.bloodGroup}</span></h1>
-        <dl className="mt-6 grid gap-4 sm:grid-cols-2"><EmergencyItem label="Licence" value={profile.licence} mono/><EmergencyItem label="Vehicle" value={profile.vehicle} mono/><EmergencyItem label="Insurer" value={profile.insurer}/><EmergencyItem label="Policy" value={profile.policy} mono/><EmergencyItem label="Emergency Contact" value={profile.contact}/><EmergencyItem label="Known Allergy" value={profile.allergy}/></dl>
+        <dl className="mt-6 grid gap-4 sm:grid-cols-2"><EmergencyItem label="Licence" value={profile.license} mono/><EmergencyItem label="Vehicle" value={profile.vehicle} mono/><EmergencyItem label="Insurer" value={profile.insurer}/><EmergencyItem label="Policy" value={profile.policy} mono/><EmergencyItem label="Emergency Contact" value={profile.contact}/><EmergencyItem label="Known Allergy" value={profile.allergy}/></dl>
         <a href="tel:112" className={`${buttonVariants({ variant:"danger", size:"lg" })} mt-6 w-full`}><PhoneCall className="size-6" aria-hidden="true"/>Call 112 Now</a>
         <p className="mt-3 text-sm text-[#4A5568]">Read the name, blood group, vehicle, location, and insurer from this card to the operator.</p>
       </section>

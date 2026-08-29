@@ -9,9 +9,9 @@ import { useLocale } from "@/components/locale/locale-provider";
 import { commitmentFor, formatCommitmentDate, type RtsServiceKey } from "@/lib/rts";
 
 const CATEGORIES: { value: RtsServiceKey | "other"; label: string }[] = [
-  { value: "learner-licence", label: "Learner’s licence" },
-  { value: "driving-licence", label: "Driving licence" },
-  { value: "licence-renewal", label: "Licence renewal" },
+  { value: "learner-licence", label: "Learner’s license" },
+  { value: "driving-licence", label: "Driving license" },
+  { value: "licence-renewal", label: "License renewal" },
   { value: "vehicle-transfer", label: "Ownership transfer" },
   { value: "noc", label: "No objection certificate" },
   { value: "duplicate-rc", label: "Duplicate registration certificate" },

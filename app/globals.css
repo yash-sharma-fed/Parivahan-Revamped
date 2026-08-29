@@ -36,7 +36,7 @@ h1,h2,h3,h4 { scroll-margin-top:84px; letter-spacing:-.01em; line-height:1.2; }
 .utility-button:hover { color:white; }
 .utility-icon { display:inline-flex; min-height:30px; min-width:34px; align-items:center; justify-content:center; gap:1px; border:1px solid rgba(255,255,255,.28); border-radius:5px; color:var(--blue-10); }
 .utility-icon[aria-pressed="true"] { background:white; color:var(--blue-90); }
-.nav-link { min-height:46px; align-items:center; gap:.35rem; border-radius:var(--r-s); padding-inline:.9rem; color:white; font-weight:600; text-decoration:none; }
+.nav-link { min-height:46px; align-items:center; gap:.35rem; border-radius:var(--r-s); padding-inline:.9rem; color:white; font-weight:500; text-decoration:none; }
 .nav-link:hover { background:rgba(255,255,255,.14); text-decoration:none; }
 .eyebrow { font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
 .section-space { padding-block:3rem; }

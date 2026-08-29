@@ -22,11 +22,11 @@ type Guarantee = { workingDays: number; label: string };
 
 /** Central Citizen Charter timelines, in working days. */
 const CENTRAL: Record<RtsServiceKey, Guarantee> = {
-  "learner-licence": { workingDays: 7, label: "Learner’s licence, after passing the test" },
-  "driving-licence": { workingDays: 30, label: "Driving licence, after the test" },
-  "licence-renewal": { workingDays: 30, label: "Licence renewal" },
-  "licence-address": { workingDays: 30, label: "Change of address on a licence" },
-  "duplicate-licence": { workingDays: 30, label: "Duplicate driving licence" },
+  "learner-licence": { workingDays: 7, label: "Learner’s license, after passing the test" },
+  "driving-licence": { workingDays: 30, label: "Driving license, after the test" },
+  "licence-renewal": { workingDays: 30, label: "License renewal" },
+  "licence-address": { workingDays: 30, label: "Change of address on a license" },
+  "duplicate-licence": { workingDays: 30, label: "Duplicate driving license" },
   "vehicle-transfer": { workingDays: 30, label: "Transfer of ownership" },
   noc: { workingDays: 30, label: "No objection certificate" },
   "duplicate-rc": { workingDays: 30, label: "Duplicate registration certificate" },

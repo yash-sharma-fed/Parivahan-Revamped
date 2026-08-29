@@ -57,8 +57,8 @@ describe("vehicle rules", () => {
   });
 });
 
-describe("licence rules", () => {
-  it("calculates the exact wait until a learner licence is 30 days old", () => {
+describe("license rules", () => {
+  it("calculates the exact wait until a learner license is 30 days old", () => {
     const report = runLicenceChecks({
       stateCode: "KA",
       learnerIssuedOn: "2026-08-15",

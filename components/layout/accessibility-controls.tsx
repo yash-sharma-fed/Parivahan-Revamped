@@ -2,9 +2,11 @@
 
 import { Contrast, Languages, Minus, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useLocale } from "@/components/locale/locale-provider";
 
 type FontSize = "small" | "default" | "large";
 export function AccessibilityControls() {
+  const { language } = useLocale();
   const [fontSize, setFontSize] = useState<FontSize>("default");
   const [contrast, setContrast] = useState(false);
   useEffect(() => {
@@ -19,7 +21,12 @@ export function AccessibilityControls() {
     localStorage.setItem("parivahan-contrast", String(contrast));
   }, [fontSize, contrast]);
   return <div className="ml-auto flex items-center gap-1" aria-label="Accessibility controls">
-    <a href="#language" className="utility-button" aria-label="Change language"><Languages className="size-4" strokeWidth={1.75} aria-hidden="true" /><span className="hidden sm:inline">English</span></a>
+    <button
+      onClick={() => window.dispatchEvent(new CustomEvent("parivahan:region", { detail: { stage: "language" } }))}
+      className="utility-button"
+      aria-haspopup="dialog"
+      aria-label={`Change language. Currently ${language.english}. Opens the state and language chooser.`}
+    ><Languages className="size-4" strokeWidth={1.75} aria-hidden="true" /><span className="hidden sm:inline">{language.native}</span></button>
     <button className="utility-icon" aria-label="Decrease text size" aria-pressed={fontSize === "small"} onClick={() => setFontSize("small")}><Minus className="size-3.5" aria-hidden="true" />A</button>
     <button className="utility-icon" aria-label="Use default text size" aria-pressed={fontSize === "default"} onClick={() => setFontSize("default")}>A</button>
     <button className="utility-icon" aria-label="Increase text size" aria-pressed={fontSize === "large"} onClick={() => setFontSize("large")}>A<Plus className="size-3.5" aria-hidden="true" /></button>

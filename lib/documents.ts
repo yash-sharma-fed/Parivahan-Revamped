@@ -27,35 +27,35 @@ export type ServiceKey = "learner-licence" | "driving-licence" | "licence-renewa
 
 export const serviceRequirements: Record<ServiceKey, { title: string; href: string; minimumAge?: number; requirements: Requirement[] }> = {
   "learner-licence": {
-    title: "Learner’s licence",
+    title: "Learner’s license",
     href: "/licence/learner",
     minimumAge: 18,
     requirements: [
       { kind: "identity", label: "Proof of identity", why: "Confirms who is applying and seeds the electronic identity match." },
       { kind: "address", label: "Proof of address", why: "Decides which RTO holds the application." },
-      { kind: "photo", label: "Passport photograph", why: "Printed on the licence itself." },
-      { kind: "signature", label: "Signature specimen", why: "Printed on the licence itself." },
+      { kind: "photo", label: "Passport photograph", why: "Printed on the license itself." },
+      { kind: "signature", label: "Signature specimen", why: "Printed on the license itself." },
     ],
   },
   "driving-licence": {
-    title: "Driving licence",
+    title: "Driving license",
     href: "/licence/driving",
     minimumAge: 18,
     requirements: [
-      { kind: "identity", label: "Proof of identity", why: "Must match the learner’s licence record exactly." },
+      { kind: "identity", label: "Proof of identity", why: "Must match the learner’s license record exactly." },
       { kind: "address", label: "Proof of address", why: "Decides which RTO conducts the test." },
-      { kind: "photo", label: "Passport photograph", why: "Printed on the licence itself." },
-      { kind: "signature", label: "Signature specimen", why: "Printed on the licence itself." },
+      { kind: "photo", label: "Passport photograph", why: "Printed on the license itself." },
+      { kind: "signature", label: "Signature specimen", why: "Printed on the license itself." },
       { kind: "medical", label: "Medical certificate, Form 1A", why: "Required for applicants aged 40 and above, and for all transport categories.", appliesWhen: (persona) => ageOf(persona) >= 40 },
     ],
   },
   "licence-renewal": {
-    title: "Licence renewal",
+    title: "License renewal",
     href: "/licence",
     requirements: [
-      { kind: "identity", label: "Proof of identity", why: "Confirms the holder against the existing licence." },
+      { kind: "identity", label: "Proof of identity", why: "Confirms the holder against the existing license." },
       { kind: "address", label: "Proof of address", why: "Updates the record if you have moved." },
-      { kind: "photo", label: "Passport photograph", why: "Reprinted on the renewed licence." },
+      { kind: "photo", label: "Passport photograph", why: "Reprinted on the renewed license." },
       { kind: "medical", label: "Medical certificate, Form 1A", why: "Required at renewal for applicants aged 40 and above.", appliesWhen: (persona) => ageOf(persona) >= 40 },
     ],
   },

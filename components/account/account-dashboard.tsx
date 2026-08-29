@@ -85,7 +85,7 @@ export function AccountDashboard() {
         <Link href="/login" className={buttonVariants({ variant: "quiet", size: "sm" })}><Plus className="size-4" aria-hidden="true" />Add from DigiLocker</Link>
       </div>
       <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {state.learnerIssued && <DocumentCard icon={GraduationCap} title="Digital Learner’s Licence" meta="Issued after passing · Valid 6 months" status="Available" />}
+        {state.learnerIssued && <DocumentCard icon={GraduationCap} title="Digital Learner’s License" meta="Issued after passing · Valid 6 months" status="Available" />}
         {state.digilockerDocuments.map((document) => <DocumentCard key={document} icon={FileText} title={document} meta="Received with consent from mocked DigiLocker" status="Received" />)}
         {!state.learnerIssued && !state.digilockerDocuments.length && <Card className="col-span-full p-8 text-center">
           <FileText className="mx-auto size-8 text-ink-3" aria-hidden="true" />

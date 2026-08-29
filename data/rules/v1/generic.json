@@ -70,7 +70,7 @@
       "leadTimeDays": [7, 30]
     },
     "ll_age": {
-      "label": "Learner’s licence is at least 30 days old",
+      "label": "Learner’s license is at least 30 days old",
       "consequence": "A driving test application cannot start until day 30.",
       "fixChannel": "Wait until day 30. The projected eligible date is shown below.",
       "fee": 0,

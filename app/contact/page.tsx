@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const desks = [
-  { area: "Licence services", detail: "Learner’s licence, driving licence, renewal, and Sarathi applications", email: "helpdesk-sarathi@gov.in", phone: "+91-120-2459169" },
+  { area: "License services", detail: "Learner’s license, driving license, renewal, and Sarathi applications", email: "helpdesk-sarathi@gov.in", phone: "+91-120-2459169" },
   { area: "Vehicle services", detail: "Registration, ownership transfer, fitness, permits, and Vahan applications", email: "helpdesk-vahan@gov.in", phone: "+91-120-4925505" },
   { area: "eChallan services", detail: "Online challan records, payment status, and technical help", email: "helpdesk-echallan@gov.in" },
 ];
