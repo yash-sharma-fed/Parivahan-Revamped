@@ -10,6 +10,7 @@ import { AccountMenu } from "./account-menu";
 import { RegionTrigger } from "@/components/locale/region-trigger";
 import { AssistDialog } from "@/components/assist/assist-dialog";
 import { SathiLauncher } from "@/components/assist/sathi-launcher";
+import { BackToTop } from "./back-to-top";
 import { buttonVariants } from "@/components/ui/button";
 import { ModeTag } from "@/components/ui/mode-tag";
 import type { DeliveryMode } from "@/lib/services";
@@ -51,6 +52,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mega, setMega] = useState<"licence" | "vehicle" | null>(null);
+  // A submenu page still belongs to its section, so match on the prefix rather than the
+  // exact path: /licence/learner/apply must still light up License Services.
+  const inSection = (prefix: string) => pathname === prefix || pathname.startsWith(`${prefix}/`);
   return <>
     <a href="#main-content" className="skip-link">Skip to main content</a>
     <div className="bg-[#111827] px-4 py-1.5 text-center text-[0.72rem] leading-snug text-slate-200">Independent hackathon prototype. Not affiliated with or endorsed by any government body.</div>
@@ -73,11 +77,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </div>
     </div></header>
     <nav className="sticky top-0 z-50 bg-blue-70 text-white shadow-1" aria-label="Primary navigation"><div className="page-wrap relative flex min-h-[54px] items-center gap-1">
-      <Link href="/services" className="nav-link flex">All Services</Link>
-      <button className="nav-link hidden lg:flex" aria-expanded={mega === "licence"} onClick={() => setMega(mega === "licence" ? null : "licence")}>License Services<ChevronDown className="size-4" aria-hidden="true" /></button>
-      <button className="nav-link hidden lg:flex" aria-expanded={mega === "vehicle"} onClick={() => setMega(mega === "vehicle" ? null : "vehicle")}>Vehicle Services<ChevronDown className="size-4" aria-hidden="true" /></button>
-      <Link href="/challans" className="nav-link hidden md:flex">Challans</Link>
-      <Link href="/contact" className="nav-link hidden xl:flex">Contact</Link>
+      <Link href="/services" aria-current={inSection("/services") ? "page" : undefined} className={cn("nav-link flex", inSection("/services") && "nav-link-active")}>All Services</Link>
+      <button className={cn("nav-link hidden lg:flex", inSection("/licence") && "nav-link-active")} aria-current={inSection("/licence") ? "true" : undefined} aria-expanded={mega === "licence"} onClick={() => setMega(mega === "licence" ? null : "licence")}>License Services<ChevronDown className="size-4" aria-hidden="true" /></button>
+      <button className={cn("nav-link hidden lg:flex", inSection("/vehicle") && "nav-link-active")} aria-current={inSection("/vehicle") ? "true" : undefined} aria-expanded={mega === "vehicle"} onClick={() => setMega(mega === "vehicle" ? null : "vehicle")}>Vehicle Services<ChevronDown className="size-4" aria-hidden="true" /></button>
+      <Link href="/challans" aria-current={inSection("/challans") ? "page" : undefined} className={cn("nav-link hidden md:flex", inSection("/challans") && "nav-link-active")}>Challans</Link>
+      <Link href="/contact" aria-current={inSection("/contact") ? "page" : undefined} className={cn("nav-link hidden xl:flex", inSection("/contact") && "nav-link-active")}>Contact</Link>
       <div className="ml-auto hidden items-center gap-2 md:flex"><Link href="/sos" className={buttonVariants({ variant: "inverse", size: "sm" })}><HeartPulse className="size-4" strokeWidth={1.75} aria-hidden="true" />Golden Hour</Link><AccountMenu /></div>
       {/* Golden Hour sits in the mobile bar too. It is the one link someone may need while
           stopped at the roadside, so it cannot be buried behind the hamburger. */}
@@ -170,6 +174,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <nav className="fixed inset-x-0 bottom-0 z-[90] grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-3 md:hidden" aria-label="Mobile navigation"><MobileLink href="/" label="Home" icon={Home} active={pathname === "/"} /><MobileLink href="/services" label="Services" icon={FileText} active={pathname === "/services"} /><button className="flex min-h-[62px] flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold text-saffron" onClick={() => window.dispatchEvent(new CustomEvent("parivahan:assist"))}><Sparkles className="size-5" strokeWidth={1.75} aria-hidden="true" />Saathi</button><MobileLink href="/sos" label="SOS" icon={HeartPulse} active={pathname === "/sos"} /><MobileLink href="/account" label="Account" icon={CircleUserRound} active={pathname.startsWith("/account")} /></nav>
     <AssistDialog />
     <SathiLauncher />
+    <BackToTop />
   </>;
 }
 
