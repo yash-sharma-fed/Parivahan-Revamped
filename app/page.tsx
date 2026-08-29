@@ -11,7 +11,7 @@ import { LanguageBanner } from "@/components/locale/language-banner";
 import { ModeTag } from "@/components/ui/mode-tag";
 import { services } from "@/lib/services";
 
-export const metadata:Metadata={title:"Citizen Transport Services",description:"Find license, vehicle, challan, PUC, and emergency services by what you need to do."};
+export const metadata:Metadata={title:"Parivahan 2.0 | Buildwhatmovesindia Hackathon",description:"Find license, vehicle, challan, PUC, and emergency services by what you need to do."};
 
 const licenceItems=[["Learner’s license","/licence/learner"],["Driving license","/licence/driving"],["Renewal","/licence"],["Duplicate license","/licence"],["Address change","/licence"],["Track application","/account/applications"]];
 const vehicleItems=[["Check a vehicle","/vehicle/lookup"],["Ownership transfer","/vehicle/transfer"],["PUC check","/vehicle/puc"],["Registration renewal","/vehicle"],["Finance closure","/vehicle"],["Vehicle documents","/account"]];
